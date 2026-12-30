@@ -1,0 +1,1265 @@
+<!doctype html>
+<!-- Author: Nguyen Duy Thien | NoTTeam v1.0 -->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="description" content="NoTTeam — sắp xếp thời gian, hẹn gặp và kết nối bạn bè.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>NoTTeam</title>
+  <style>
+    :root{color-scheme:light;--bg:#f4f6fa;--paper:#fff;--ink:#19243b;--muted:#637089;--line:#e5e9f1;--soft:#f2f5fa;--pri:#4d5be8;--pri2:#3947ca;--pritint:#eef0ff;--free:#087b56;--freebg:#e3f7ee;--busy:#b43645;--busybg:#fff0f1;--gold:#aa6312;--goldbg:#fff3dc;--shadow:0 8px 30px #2533510b;--nav:rgba(255,255,255,.93);--radius:20px;--header:rgba(244,246,250,.91)}
+    :root[data-theme="dark"]{color-scheme:dark;--bg:#111520;--paper:#1b2231;--ink:#eef1fb;--muted:#aab5cb;--line:#2f394d;--soft:#252e40;--pri:#a2afff;--pri2:#7b88f4;--pritint:#303b62;--free:#70e1ae;--freebg:#193c33;--busy:#ff9da6;--busybg:#492b37;--gold:#ffd18d;--goldbg:#493924;--shadow:0 10px 30px #0002;--nav:rgba(27,34,49,.94);--header:rgba(17,21,32,.93)}
+    @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#111520;--paper:#1b2231;--ink:#eef1fb;--muted:#aab5cb;--line:#2f394d;--soft:#252e40;--pri:#a2afff;--pri2:#7b88f4;--pritint:#303b62;--free:#70e1ae;--freebg:#193c33;--busy:#ff9da6;--busybg:#492b37;--gold:#ffd18d;--goldbg:#493924;--shadow:0 10px 30px #0002;--nav:rgba(27,34,49,.94);--header:rgba(17,21,32,.93)}}
+    *{box-sizing:border-box}html{min-width:0;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit;color:inherit}button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer;border:0;background:none}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}a{color:var(--pri);text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1.2px;line-height:1.16}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:16px;letter-spacing:-.15px}small,.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}.ico{width:22px;height:22px;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}.small-ico{width:17px;height:17px}.row{display:flex;align-items:center;gap:10px}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.stack{display:grid;gap:14px}.label{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--muted)}.sub{font-size:14px;color:var(--muted);margin-top:5px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 15px;border-radius:13px;font-weight:650;white-space:nowrap;text-decoration:none;background:var(--soft);color:var(--ink);flex-shrink:0}.btn.primary{background:#4b59df;color:#fff;box-shadow:0 4px 12px #4b59df25}.btn.primary:hover{background:#3947ca}.btn.outline{border:1px solid var(--line);background:var(--paper)}.btn.danger{color:var(--busy);background:var(--busybg)}.btn.icon{padding:0;width:44px;height:44px}.btn.mini{min-height:36px;padding:7px 11px;font-size:13px}.btn.block{width:100%}.brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:-.6px;font-size:20px}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#4b59df;box-shadow:0 5px 13px #4b59df30;color:white}.brand-mark .ico{width:25px;height:25px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head>div{min-width:0}.section-head .sub{margin:3px 0 0}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:3px 0 18px}.page-head .sub{max-width:620px}.pill{padding:5px 9px;border-radius:999px;display:inline-flex;gap:5px;align-items:center;font-size:12px;font-weight:700;background:var(--soft);color:var(--muted);white-space:nowrap}.pill.free{color:var(--free);background:var(--freebg)}.pill.busy{color:var(--busy);background:var(--busybg)}.pill.primary{color:var(--pri);background:var(--pritint)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}.theme-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--soft);padding:4px;border-radius:13px}.theme-controls button{padding:9px 5px;border-radius:10px;font-size:13px;font-weight:650;white-space:nowrap;color:var(--muted)}.theme-controls button.active{background:var(--paper);color:var(--pri);box-shadow:var(--shadow)}
+    #login{min-height:100dvh;padding:26px max(18px,env(safe-area-inset-left)) 30px;display:grid;place-items:center}.login-shell{width:min(100%,900px);display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 20px 70px #18264415}.login-art{background:linear-gradient(145deg,#3946d0,#6979ee 65%,#8c8df7);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:510px;position:relative;overflow:hidden}.login-art:after{content:"";position:absolute;bottom:-90px;right:-100px;width:340px;height:340px;border:1px solid #ffffff35;border-radius:50%;box-shadow:0 0 0 48px #fff1,0 0 0 90px #fff1;pointer-events:none}.login-art h1{font-size:40px;max-width:330px}.login-art p{color:#e4e8ff;margin-top:13px;max-width:340px}.login-preview{position:relative;z-index:1;background:#fff2;border:1px solid #ffffff40;border-radius:20px;padding:18px;backdrop-filter:blur(10px)}.preview-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:13px}.preview-week span{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:#fff1;font-size:13px}.preview-week span:nth-child(3),.preview-week span:nth-child(6){background:#b5f7da;color:#183b40;font-weight:800}.login-main{padding:36px;display:flex;justify-content:center;flex-direction:column;gap:22px}.login-main h2{font-size:28px;letter-spacing:-.8px}.field{display:grid;gap:7px;font-size:13px;font-weight:650;min-width:0}.field input,.field select,.field textarea{background:var(--soft);border:1px solid var(--line);border-radius:12px;min-width:0;width:100%;min-height:46px;padding:11px 13px;font-size:16px;font-weight:400;outline:none}.field textarea{min-height:110px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pri)}.password-field{position:relative}.password-field input{padding-right:50px}.password-field button{position:absolute;right:3px;top:3px}.error{color:var(--busy);font-size:13px;min-height:0}.login-help{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}.login-help code{color:var(--ink);font-weight:650;font-size:12px}
+    #app{min-height:100dvh;padding-bottom:calc(104px + env(safe-area-inset-bottom))}.topbar{position:sticky;top:0;z-index:5;background:var(--header);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.top-inner{max-width:1120px;margin:auto;padding:12px max(18px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:10px}.top-actions{display:flex;align-items:center;gap:7px}.profile{min-width:0;display:flex;align-items:center;gap:8px}.profile .avatar{width:36px;height:36px}.profile-name{font-weight:700;font-size:13px;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-role{font-size:11px;color:var(--muted)}main{max-width:1120px;margin:auto;padding:22px 18px 24px}.nav-wrap{position:fixed;bottom:0;left:0;right:0;z-index:10;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--header);backdrop-filter:blur(24px);border-top:1px solid var(--line)}.nav{display:flex;max-width:630px;margin:auto;justify-content:space-around;gap:4px;background:var(--nav);border:1px solid var(--line);border-radius:21px;padding:4px 6px;box-shadow:var(--shadow)}.nav button{flex:1;min-width:0;padding:8px 3px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:15px;font-size:11px;line-height:1.15;color:var(--muted);font-weight:650;white-space:nowrap}.nav button.active{background:var(--pritint);color:var(--pri)}.nav button .ico{width:23px;height:23px}.online{display:inline-flex;gap:7px;align-items:center;color:var(--muted);font-size:12px}.online .dot{color:var(--free)}
+    .hero{background:linear-gradient(118deg,#3442ca,#5b69e5 70%,#7779ea);color:#fff;padding:19px 21px;border-radius:22px;position:relative;overflow:hidden;min-width:0;box-shadow:0 8px 28px #4b59df26;display:flex;align-items:center;justify-content:space-between;gap:12px}.hero:after{content:"";width:210px;height:210px;position:absolute;right:-65px;top:-80px;border:1px solid #fff5;border-radius:50%;box-shadow:0 0 0 28px #fff1,0 0 0 56px #fff1;pointer-events:none}.hero>*{position:relative;z-index:1}.hero .tag{font-size:12px;color:#e5e7ff;font-weight:650;display:flex;align-items:center;gap:7px}.hero h2{font-size:22px;margin-top:6px}.hero p{font-size:13px;color:#e6e9ff;margin-top:4px}.hero .hero-num{font-size:32px;font-weight:800;letter-spacing:-1px;white-space:nowrap;text-align:center;min-width:80px}.hero-num small{display:block;font-size:11px;color:#e6e9ff;font-weight:600;letter-spacing:0}
+    .day-switch{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:16px}.day-switch button{min-width:0;padding:10px 5px 9px;background:var(--paper);border:1px solid var(--line);border-radius:15px;color:var(--muted);font-size:13px;font-weight:650;display:grid;gap:4px;justify-items:center}.day-switch button.active{background:var(--pritint);color:var(--pri);border-color:var(--pri)}.day-switch strong{font-size:18px;color:inherit}.day-switch .today{font-size:10px;color:var(--pri)}.day-short{display:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{padding:12px;border-radius:16px;background:var(--soft);min-width:0}.stat.free{background:var(--freebg);color:var(--free)}.stat.busy{background:var(--busybg);color:var(--busy)}.stat .stat-title{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:650;white-space:nowrap}.stat strong{display:block;font-size:27px;line-height:1.2;margin-top:5px;font-variant-numeric:tabular-nums}.stat small{font-size:12px;color:inherit}.bar{height:7px;border-radius:99px;background:var(--soft);display:flex;overflow:hidden;gap:0}.bar .f{background:#1ba977}.bar .b{background:#e66472}.bar .u{background:#a7afc0}.summary-slot{display:grid;grid-template-columns:65px 1fr minmax(78px,auto);gap:9px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.summary-slot:last-child{border-bottom:0}.summary-slot .numbers{font-size:11px;display:grid;grid-template-columns:1fr 1fr;gap:2px 7px;align-items:center;white-space:nowrap;text-align:right}.text-green{color:var(--free)}.text-red{color:var(--busy)}.schedule-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}.legend{display:flex;flex-wrap:wrap;gap:11px;color:var(--muted);font-size:12px}.legend span{display:inline-flex;align-items:center;gap:4px}.legend .ico{width:16px;height:16px}.table{width:100%;border-collapse:collapse;table-layout:fixed}.table th{text-align:center;font-size:12px;color:var(--muted);padding:9px 2px;font-weight:700}.table th:first-child{text-align:left;width:38%}.table td{height:54px;border-top:1px solid var(--line);text-align:center;padding:4px 4px}.table td:first-child{text-align:left;padding-left:0}.member-name{font-size:14px;font-weight:650;overflow-wrap:anywhere}.avatar{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--avbg,var(--pritint));color:var(--av,var(--pri));font-size:12px;font-weight:800;flex-shrink:0}.member-cell{display:flex;gap:8px;align-items:center}.toggle{border:1px solid var(--line);border-radius:11px;background:var(--soft);width:100%;max-width:78px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);transition:background .12s,transform .12s;font-weight:800}.toggle:active{transform:scale(.94)}.toggle[data-state="1"]{background:var(--freebg);color:var(--free);border-color:transparent}.toggle[data-state="2"]{background:var(--busybg);color:var(--busy);border-color:transparent}.toggle .ico{width:21px;height:21px}.dash{font-weight:650;opacity:.5}.table tfoot td{vertical-align:top;padding-top:10px;font-size:12px;line-height:1.45}.week-list{display:grid;gap:8px}.weekrow{display:grid;grid-template-columns:76px repeat(3,minmax(0,1fr));gap:6px;align-items:center;font-size:12px}.weekrow>span{color:var(--muted);font-weight:650}.heat{padding:8px 3px;border-radius:10px;background:var(--soft);color:var(--muted);font-size:12px;font-weight:700;min-width:0;white-space:nowrap}.heat.hot{background:var(--freebg);color:var(--free)}.heat.selected{outline:1px solid var(--pri)}
+    .list{display:grid;gap:12px}.empty{text-align:center;padding:30px 12px;color:var(--muted)}.empty-icon{width:56px;height:56px;border-radius:18px;background:var(--pritint);color:var(--pri);display:grid;place-items:center;margin:0 auto 13px}.empty-icon .ico{width:29px;height:29px}.empty h3{color:var(--ink);margin-bottom:5px}.empty p{font-size:13px;max-width:320px;margin:0 auto 15px}.event-card{display:grid;grid-template-columns:56px 1fr auto;align-items:start;gap:13px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px}.event-date{background:var(--pritint);border-radius:13px;color:var(--pri);padding:8px 4px;text-align:center;font-size:11px;font-weight:750}.event-date strong{display:block;font-size:23px;line-height:1.15}.event-card h3{font-size:17px;overflow-wrap:anywhere}.event-meta{display:grid;gap:4px;margin-top:8px;font-size:13px;color:var(--muted)}.event-meta>.row{gap:6px;align-items:start;overflow-wrap:anywhere}.event-note{margin-top:9px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.event-actions{display:flex;gap:5px}.event-actions .btn{width:38px;height:38px;min-height:38px}.note{padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--soft);min-width:0}.note h3,.note p{overflow-wrap:anywhere;white-space:pre-wrap}.note p{margin:8px 0 11px;font-size:14px}.note small{font-size:11px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--soft);border-radius:13px;margin-bottom:14px}.seg button{padding:9px;border-radius:10px;color:var(--muted);font-size:13px;font-weight:650}.seg button.active{background:var(--paper);color:var(--pri);box-shadow:var(--shadow)}
+    .calendar-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.calendar-toolbar .btn{min-height:40px;height:40px}.calendar-year{font-size:24px;min-width:70px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:15px}.month{padding:14px;min-width:0}.month h3{font-size:16px;margin-bottom:12px}.month.current{border-color:var(--pri)}.month-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-items:center}.weekday{font-size:11px;color:var(--muted);font-weight:700;text-align:center;padding:3px 0}.daycell{aspect-ratio:1;min-height:31px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:9px;font-size:12px;font-weight:600;line-height:1.1;position:relative;padding:0}.daycell:hover{background:var(--soft)}.daycell.today{border:1px solid var(--pri);color:var(--pri)}.daycell.selected{background:var(--pritint);color:var(--pri);outline:1px solid var(--pri)}.daycell.marked{background:var(--soft)}.marks{display:flex;gap:3px;height:5px;justify-content:center}.marks i,.legend i{width:6px;height:6px;border-radius:50%;display:inline-block}.marks .birthday,.legend .birthday{background:#e5a538}.marks .appointment,.legend .appointment{background:#7a85f0}.calendar-detail{margin-top:14px}.calendar-items{display:grid;gap:8px;margin-top:10px}.calendar-item{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:11px 12px;display:flex;gap:9px;align-items:center;font-size:13px;overflow-wrap:anywhere}.calendar-item .ico{color:var(--pri)}.contact-search{display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 12px;max-width:390px}.contact-search input{background:none;border:0;outline:none;min-width:0;width:100%;height:46px;font-size:16px}.contact-search:focus-within{border-color:var(--pri)}.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.contact{display:flex;align-items:flex-start;gap:12px}.contact .avatar{width:46px;height:46px;border-radius:15px;font-size:15px}.contact h3{margin-bottom:7px;overflow-wrap:anywhere}.contact-rows{display:grid;gap:5px;font-size:13px;color:var(--muted)}.contact-rows .row{gap:6px;overflow-wrap:anywhere}.contact-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}.contact-actions .btn{min-height:38px;font-size:13px;padding:8px 12px}.admin-list{display:grid;gap:0}.admin-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}.admin-row:last-child{border:0;padding-bottom:0}.admin-row h3{font-size:14px;overflow-wrap:anywhere}.admin-row small{font-size:12px}.admin-row .actions{display:flex;gap:5px}.admin-row .btn.icon{width:38px;min-height:38px;height:38px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}.info-box{padding:12px;border:1px solid var(--line);background:var(--soft);border-radius:13px;color:var(--muted);font-size:13px;line-height:1.5}.info-box.warn{background:var(--goldbg);color:var(--gold);border-color:transparent}.footer{font-size:12px;text-align:center;color:var(--muted);margin:23px 0 0}.dialog{border:1px solid var(--line);border-radius:24px;color:var(--ink);background:var(--paper);padding:0;width:min(95%,500px);max-height:calc(100dvh - 36px);overflow:auto;box-shadow:0 20px 70px #0003}.dialog::backdrop{background:#0b142477;backdrop-filter:blur(3px)}.modal-head{padding:19px 20px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:21px}.modal-body{padding:20px;display:grid;gap:14px}.modal-footer{display:flex;justify-content:flex-end;gap:9px;padding:0 20px 20px}.modal-footer .btn{min-width:85px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--paper);padding:12px 17px;border-radius:14px;font-size:13px;font-weight:650;box-shadow:0 8px 20px #0003;width:max-content;max-width:calc(100% - 28px);text-align:center}.toast:empty{display:none}.install-row{display:grid;gap:9px}.file-input{display:none}
+    @media (max-width:760px){.schedule-grid,.two-col,.admin-grid{grid-template-columns:1fr}.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.login-shell{max-width:430px;grid-template-columns:1fr}.login-art{min-height:0;padding:25px;gap:15px}.login-art h1{font-size:30px}.login-preview{display:none}.login-main{padding:24px;gap:18px}.login-art .brand{font-size:19px}.top-inner{padding:10px 15px}main{padding:17px 14px}.card{padding:15px}.page-head{margin-bottom:15px}.day-switch{gap:5px}.day-switch button{padding:9px 2px}.day-long{display:none}.day-short{display:inline;font-size:10px;white-space:nowrap}.day-switch strong{font-size:16px}.profile-name{max-width:80px}.profile-role{font-size:10px}.contacts{grid-template-columns:1fr}.month-grid{gap:10px}.month{padding:10px}.calendar-toolbar{gap:4px}.calendar-toolbar .btn{padding:8px 10px}.calendar-year{min-width:56px;font-size:20px}.calendar-head{flex-direction:column;align-items:flex-start}.nav-wrap{padding-left:8px;padding-right:8px}.nav{padding:4px}.hero{padding:17px 15px}.hero h2{font-size:20px}.hero .hero-num{font-size:28px}.event-actions .btn{width:35px;height:35px;min-height:35px}.event-card{grid-template-columns:49px minmax(0,1fr) auto;gap:9px;padding:13px}.event-actions{gap:4px}.month .daycell{min-height:26px;border-radius:7px}}
+    @media(max-width:365px){.brand{font-size:17px;gap:7px}.brand-mark{width:36px;height:36px}.profile .avatar{display:none}.profile-name{max-width:67px}.top-actions{gap:4px}.top-inner{padding:10px}.top-actions .btn.icon{width:40px;height:40px}.nav button{font-size:10px}.member-cell{gap:5px}.member-cell .avatar{width:29px;height:29px;font-size:10px}.table th:first-child{width:39%}.table td{padding:4px 2px}.card{padding:12px}.stat{padding:9px}.stat .stat-title{font-size:11px;gap:3px}.stat .stat-title .ico{display:none}.stat strong{font-size:24px}.month-grid{grid-template-columns:1fr}.event-card{grid-template-columns:44px minmax(0,1fr)}.event-actions{grid-column:2}.hero .hero-num{min-width:55px}.login-main{padding:21px}.weekrow{grid-template-columns:67px repeat(3,minmax(0,1fr))}.btn{padding:10px 12px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  .sync-strip{max-width:1120px;margin:auto;padding:9px 18px 0;display:flex;gap:8px;align-items:center;justify-content:space-between}.sync-status{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.sync-status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px}.sync-ok{color:var(--free)}.sync-warn{color:var(--gold)}.sync-button{font-size:12px;font-weight:700;color:var(--pri);padding:7px 10px;border-radius:9px;background:var(--pritint);white-space:nowrap}.sync-button:active{opacity:.7}@media(max-width:760px){.sync-strip{padding:9px 14px 0}}
+  /* v1.0 responsive UI — shared layout for mobile, tablet, and desktop. */
+html,body{min-width:0;width:100%;overflow-x:clip}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:auto}
+#app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.topbar{padding-top:env(safe-area-inset-top,0px);-webkit-backdrop-filter:blur(18px)}
+.top-inner{max-width:1320px;padding:12px max(18px,env(safe-area-inset-left,0px))}
+main,.sync-strip{max-width:1320px;min-width:0}
+main{padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.brand,.profile,.top-actions{min-width:0}
+.brand{white-space:nowrap;flex-shrink:0}
+.top-actions{justify-content:flex-end;flex:1}
+.profile{overflow:hidden}
+.nav-wrap{-webkit-backdrop-filter:blur(22px);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.nav button{min-height:54px}
+.nav-rail-brand,.rail-note{display:none}
+.card{overflow:hidden}
+.two-col,.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.event-card{min-width:0;grid-template-columns:56px minmax(0,1fr) auto}
+.event-card,.admin-row,.contact{overflow-wrap:anywhere}
+.event-actions .btn,.admin-row .btn.icon{min-width:42px;min-height:42px;width:42px;height:42px}
+.toggle{min-height:44px}
+.heat{min-height:40px}
+.dialog{width:min(92%,530px);max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overscroll-behavior:contain}
+.modal-head{position:sticky;top:0;z-index:1;background:var(--paper)}
+.modal-footer{position:sticky;bottom:0;background:var(--paper);padding-top:9px;z-index:1}
+.modal-body{min-width:0}
+.login-shell{max-width:900px}
+#login{min-height:100vh;min-height:100dvh;padding-top:max(26px,env(safe-area-inset-top,0px));padding-bottom:max(26px,env(safe-area-inset-bottom,0px))}
+.audit-bell{position:relative;flex:none;overflow:visible}
+.audit-count{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:12px;padding:0 5px;background:#d94155;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid var(--paper);line-height:1}
+.audit-launch{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:17px 18px}
+.audit-launch .audit-lead{display:grid;place-items:center;width:49px;height:49px;border-radius:15px;background:var(--pritint);color:var(--pri);flex:none}
+.audit-launch .audit-lead .ico{width:25px;height:25px}
+.audit-launch .sub{margin:3px 0 0}
+.audit-launch .btn{margin-left:auto}
+.audit-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.audit-controls .seg{margin:0;flex:1;max-width:330px;min-width:190px}
+.audit-controls .seg button{min-height:40px}
+.audit-select{background:var(--paper);border:1px solid var(--line);border-radius:13px;min-height:44px;min-width:170px;padding:7px 12px;font-size:14px;color:var(--ink)}
+.audit-toolbar{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.audit-toolbar .btn{min-height:44px}
+.audit-list{display:grid;gap:10px}
+.audit-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--line);padding:14px;border-radius:15px;background:var(--paper);position:relative}
+.audit-row.unread{border-left:4px solid var(--pri);padding-left:11px;background:linear-gradient(100deg,var(--pritint),var(--paper) 54%)}
+.audit-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--soft);color:var(--muted)}
+.audit-icon.add{color:var(--free);background:var(--freebg)}
+.audit-icon.delete{color:var(--busy);background:var(--busybg)}
+.audit-icon.edit,.audit-icon.password{color:var(--pri);background:var(--pritint)}
+.audit-row h3{overflow-wrap:anywhere;font-size:15px;line-height:1.4}
+.audit-row .audit-who{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:5px}
+.audit-row .audit-detail{font-size:13px;margin-top:9px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+.audit-time{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap;line-height:1.5}
+.audit-time .dot{background:var(--pri);margin-top:5px}
+.audit-status{margin:0 0 12px;color:var(--muted);font-size:13px}
+.audit-slot-detail{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.audit-chip{padding:5px 7px;background:var(--soft);border:1px solid var(--line);border-radius:9px;font-size:12px;color:var(--ink);white-space:normal}
+.audit-count-inline{color:var(--pri);font-weight:750}
+@media(min-width:1050px){
+  #app{padding-left:248px;padding-bottom:0}
+  .nav-wrap{left:0;right:auto;top:0;bottom:0;width:248px;background:var(--paper);border-top:0;border-right:1px solid var(--line);padding:25px 14px 18px;display:flex;flex-direction:column;gap:32px;backdrop-filter:none}
+  .nav-rail-brand{display:flex;align-items:center;gap:11px;padding:0 9px;font-weight:800;font-size:19px}
+  .nav-rail-brand .brand-mark{width:42px;height:42px}
+  .nav{display:flex;flex-direction:column;align-items:stretch;gap:5px;border:0;box-shadow:none;background:transparent;padding:0;max-width:none;margin:0}
+  .nav button{min-height:51px;width:100%;flex-direction:row;justify-content:flex-start;gap:12px;text-align:left;font-size:14px;border-radius:12px;padding:12px}
+  .nav button:hover{background:var(--soft)}
+  .nav button.active{background:var(--pritint)}
+  .nav button .ico{width:21px;height:21px}
+  .rail-note{display:block;margin-top:auto;padding:12px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .top-inner{max-width:1320px;padding:15px 30px}
+  .top-inner .brand{font-size:15px;color:var(--muted);font-weight:650}
+  .top-inner .brand-mark{display:none}
+  main{padding:24px 30px 36px}
+  .sync-strip{padding:12px 30px 0}
+  .card{padding:21px}
+  .hero{padding:24px 26px}
+  .schedule-grid{gap:18px}
+  .contacts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toast{left:calc(50% + 124px);bottom:28px}
+  .audit-row{padding:16px}
+  .audit-row.unread{padding-left:13px}
+}
+@media(min-width:1050px) and (max-width:1260px){
+  #app{padding-left:218px}.nav-wrap{width:218px}
+  .schedule-grid{grid-template-columns:1fr}.contacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toast{left:calc(50% + 109px)}main{padding-inline:22px}.top-inner,.sync-strip{padding-inline:22px}
+}
+@media(min-width:761px) and (max-width:1049px){
+  .schedule-grid{grid-template-columns:1fr}.month-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .contacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #login{padding:16px 13px max(22px,env(safe-area-inset-bottom,0px))}
+  .login-shell{max-width:480px}
+  .login-art{padding:23px}
+  .login-main{padding:24px 20px}
+  .top-inner{padding:9px max(13px,env(safe-area-inset-left,0px)) 9px max(13px,env(safe-area-inset-left,0px))}
+  .top-inner .brand{font-size:18px;gap:7px}
+  .top-inner .brand-mark{width:35px;height:35px;border-radius:11px}
+  .top-inner .brand-mark .ico{width:23px;height:23px}
+  .top-actions{gap:6px}
+  .top-actions .btn.icon{width:42px;height:42px;min-height:42px}
+  .profile{gap:5px}.profile .avatar{display:none}
+  .profile-name{max-width:75px;font-size:12px}
+  .profile-role{font-size:10px}
+  main{padding:17px max(13px,env(safe-area-inset-left,0px)) 20px}
+  .sync-strip{padding:7px max(13px,env(safe-area-inset-left,0px)) 0;gap:5px}
+  .sync-button{min-height:37px;padding:7px 8px}
+  .schedule-grid,.two-col,.admin-grid{grid-template-columns:minmax(0,1fr)}
+  .card{padding:15px}
+  .hero{gap:8px}.hero h2{overflow-wrap:anywhere}
+  .hero .hero-num{min-width:61px}
+  .event-card{grid-template-columns:48px minmax(0,1fr);gap:10px;padding:13px}
+  .event-actions{grid-column:2;justify-content:flex-end}
+  .event-actions .btn{width:42px;height:42px;min-height:42px}
+  .nav-wrap{padding-inline:max(7px,env(safe-area-inset-left,0px))}
+  .nav button{padding:8px 1px;min-height:56px;font-size:10.5px}
+  .nav button .ico{width:22px;height:22px}
+  .day-switch button{min-height:54px}
+  .month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .audit-launch{gap:10px;padding:14px}
+  .audit-launch .audit-lead{width:42px;height:42px}
+  .audit-launch .sub{font-size:12px}
+  .audit-launch .btn{padding:9px 10px}
+  .audit-controls .seg{flex:1 1 180px;max-width:none}
+  .audit-select{flex:1 1 130px;min-width:125px}
+  .audit-row{grid-template-columns:38px minmax(0,1fr);gap:9px;padding:12px}
+  .audit-row.unread{padding-left:9px}
+  .audit-icon{width:38px;height:38px}
+  .audit-time{grid-column:2;text-align:left;white-space:normal;font-size:11px;display:flex;align-items:center;gap:8px}
+  .audit-time .dot{margin:0}
+  .audit-toolbar .btn{min-height:42px;padding:8px 10px}
+  .form-grid{grid-template-columns:1fr}
+  .dialog{width:min(96%,530px);border-radius:19px}
+  .modal-body{padding:16px}.modal-head{padding:15px 16px 12px}
+  .modal-footer{padding:9px 16px 16px}
+}
+@media(max-width:570px){
+  .month-grid{grid-template-columns:1fr}
+  .month{padding:14px}.month-days{gap:4px}
+  .month .daycell{min-height:37px;aspect-ratio:1;border-radius:10px;font-size:14px}
+  .month .weekday{font-size:12px}
+}
+@media(max-width:365px){
+  .profile-name{max-width:50px}.profile-role{display:none}
+  .top-inner .brand{font-size:16px;gap:5px}.top-inner .brand-mark{width:32px;height:32px}
+  .top-actions{gap:4px}.top-actions .btn.icon{width:39px;height:39px;min-height:39px}
+  .card{padding:12px}
+  .nav button{font-size:10px}
+  .audit-launch{flex-wrap:wrap}.audit-launch .btn{margin-left:0;width:100%}
+  .month .daycell{min-height:33px}
+  .member-cell .avatar{display:none}
+  .table th:first-child{width:38%}
+}
+@media(max-height:500px) and (max-width:1049px) and (orientation:landscape){
+  .nav-wrap{padding-block:3px calc(3px + env(safe-area-inset-bottom,0px))}
+  .nav button{min-height:43px;padding:4px 3px}
+  #app{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+}
+@media(pointer:coarse){
+  .btn.icon,.btn.mini{min-height:44px}
+  .audit-select{min-height:44px}
+}
+
+.copyright{font-size:12px;letter-spacing:.01em;color:var(--muted);text-align:center;font-weight:500;line-height:1.5}
+.footer .copyright{display:block;margin-top:3px}
+.login-copyright{margin-top:2px;padding:8px 0 0;border-top:1px solid var(--line)}
+.login-device-info{color:var(--muted);font-size:11.5px;line-height:1.45;margin-top:-3px;overflow-wrap:anywhere}
+.audit-device{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;color:var(--muted);font-size:12px}
+.audit-device .device-label{display:inline-flex;max-width:100%;align-items:center;gap:5px;padding:6px 9px;border-radius:9px;background:var(--soft);font-size:12px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;white-space:normal;text-align:left;color:var(--ink)}
+.audit-device .device-label:hover{background:var(--pritint);color:var(--pri)}
+.audit-device .device-label .ico{flex:none}
+.audit-device-meta{font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
+.audit-device-filter{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin:-4px 0 14px;border-radius:11px;background:var(--pritint);color:var(--ink)}
+.audit-device-filter .btn{flex:none}
+@media(max-width:760px){.login-main{gap:15px}.audit-device .device-label{min-height:38px}}
+.nav button{position:relative}
+.nav-notice-count{position:absolute;right:8px;top:3px;min-width:17px;height:17px;display:grid;place-items:center;border-radius:99px;background:#d94155;color:#fff;font-size:9px;font-weight:800;padding:2px}
+.pending-tag{background:var(--soft);color:var(--muted)}
+.event-title-line{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px}
+.event-title-line h3{flex:1 1 100%}
+.event-confirm-row{grid-column:2/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.event-confirm-row .btn{min-height:40px;flex:none}
+.event-confirm-row small{font-size:11px;color:var(--muted)}
+.event-card .event-actions:empty{display:none}
+.event-seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.admin-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.admin-tool{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:16px}
+.admin-tool .tool-icon{width:40px;height:40px;border-radius:12px;background:var(--pritint);color:var(--pri);display:grid;place-items:center}
+.admin-tool h3{font-size:16px}
+.admin-tool p{font-size:12px;color:var(--muted);margin-top:2px}
+.admin-tool:hover{border-color:var(--pri)}
+.notice-list,.presence-list{display:grid;gap:10px}
+.notice-row,.presence-row{display:flex;align-items:flex-start;gap:13px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.notice-row.unread{border-left:4px solid var(--pri);background:linear-gradient(100deg,var(--pritint),var(--paper) 48%)}
+.notice-row.outdated{background:var(--soft)}
+.notice-row h3{margin:8px 0 6px;overflow-wrap:anywhere}
+.notice-top,.presence-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.unread-label{font-size:12px;color:var(--pri);font-weight:750}
+.notice-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:10px 0}
+.notice-sender{display:block;margin-top:9px}
+.notice-link{margin-top:10px}
+.notice-warning{font-size:12px;margin:7px 0}
+.presence-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.presence-stat{text-align:left;padding:15px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0}
+.presence-stat.selected{outline:2px solid var(--pri)}
+.presence-stat strong{font-size:26px}
+.presence-pill{font-size:11px;font-weight:750;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:var(--soft);color:var(--muted);line-height:1.25}
+.presence-pill i{display:inline-block;width:8px;height:8px;flex:none;border-radius:50%;background:currentColor}
+.presence-pill.online{color:var(--free);background:var(--freebg)}
+.presence-pill.idle{color:var(--gold);background:var(--goldbg)}
+.device-avatar{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px;background:var(--soft);color:var(--pri)}
+.presence-detail{color:var(--muted);font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+.presence-row h3{overflow-wrap:anywhere}
+@media(max-width:760px){.admin-tools{grid-template-columns:1fr}.admin-tool{flex-direction:row;align-items:center}.presence-summary{gap:6px}.presence-stat{padding:10px 8px}.presence-pill{font-size:10px;white-space:normal}.presence-row,.notice-row{padding:12px;gap:9px}.device-avatar{width:37px;height:37px}.presence-row .btn{flex:none}.event-confirm-row{grid-column:2}.nav-notice-count{right:3px;top:3px}.event-seg button{padding:8px 3px}}
+/* Permission controls: readable status in both themes, with touch-friendly switches. */
+.permission-card{margin-top:14px}
+.permission-lock{display:flex;gap:9px;align-items:center;margin-bottom:14px;line-height:1.5}
+.permission-lock .ico{flex-shrink:0}
+.locked-pill,.perm-chip.locked{background:var(--soft);color:var(--muted)}
+.toggle:disabled{opacity:1;cursor:default}
+.permission-list,.permission-switches{display:grid;gap:12px}
+.permission-account{border:1px solid var(--line);border-radius:16px;padding:14px}
+.permission-account-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.permission-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.perm-chip{display:inline-flex;align-items:center;gap:5px;border-radius:12px;padding:7px 9px;font-size:12px;font-weight:650;line-height:1.3}
+.perm-chip.allowed{background:var(--pritint);color:var(--pri)}
+.perm-chip span{font-weight:500}
+.permission-reset{margin-top:10px;display:flex;justify-content:flex-end}
+.permission-switch{display:flex;align-items:center;gap:14px;justify-content:space-between;position:relative;padding:13px;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.permission-switch>span:first-child{flex:1;min-width:0}
+.permission-switch strong,.permission-switch small{display:block}
+.permission-switch small{color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4}
+.permission-switch input{position:absolute;right:12px;opacity:0;width:48px;height:30px;cursor:pointer}
+.permission-track{width:48px;height:28px;border-radius:20px;background:var(--line);position:relative;flex:none;pointer-events:none}
+.permission-track:after{content:'';position:absolute;width:22px;height:22px;background:white;border-radius:50%;top:3px;left:3px;box-shadow:0 1px 4px #0003;transition:transform .15s}
+.permission-switch input:checked+.permission-track{background:var(--pri)}
+.permission-switch input:checked+.permission-track:after{transform:translateX(20px)}
+.permission-switch input:focus-visible+.permission-track{outline:2px solid var(--pri);outline-offset:3px}
+@media(max-width:520px){.permission-card .section-head{flex-wrap:wrap;gap:10px}.permission-chips{gap:5px}.permission-account-head .btn{margin-left:auto}}
+/* NoTTeam onboarding */
+[hidden]{display:none!important}
+.brand-logo{object-fit:cover;border-radius:12px;display:block}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--soft);border-radius:13px}
+.auth-tabs button{min-height:44px;white-space:nowrap;border:0;background:transparent;color:var(--muted);border-radius:10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.auth-tabs button.active{background:var(--paper);color:var(--pri);box-shadow:0 1px 5px #00000012}
+.google-button{border:1px solid var(--line);background:var(--paper);color:var(--text);min-height:48px}
+.google-mark{font-weight:850;color:#4285f4;font-size:21px;line-height:1}
+.privacy-hint{font-size:12px;line-height:1.5}
+.group-card{margin-bottom:16px}
+.profile-role{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.profile-role{max-width:105px}}
+.group-card p{overflow-wrap:anywhere}
+.group-code{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border-radius:14px;background:var(--soft);margin:12px 0;flex-wrap:wrap}
+.group-code strong{font-family:ui-monospace,monospace;letter-spacing:1px;font-size:17px;overflow-wrap:anywhere}
+@media(max-width:400px){.group-code strong{letter-spacing:.4px;font-size:15px}.group-code .btn{min-height:42px}}
+</style>
+</head>
+<body>
+  <section id="login" aria-label="Đăng nhập">
+    <div class="login-shell">
+      <div class="login-art">
+        <div class="brand"><img class="brand-mark brand-logo" src="./icon-192.png" alt="">NoTTeam</div>
+        <div><h1>Cùng nhau dành thời gian.</h1><p>Biết khi nào cả nhóm rảnh, lên kèo dễ dàng và không bỏ lỡ những ngày đặc biệt.</p></div>
+        <div class="login-preview"><div class="between"><strong>Thời gian của chúng mình</strong><span data-icon="users"></span></div><div class="preview-week"><span>T2</span><span>T3</span><span>✓</span><span>T5</span><span>T6</span><span>✓</span><span>CN</span></div></div>
+      </div>
+      <div class="login-main">
+        <div><h2>Chào mừng bạn!</h2><p class="sub">Mỗi nhóm có không gian dữ liệu riêng.</p></div>
+        <div class="auth-tabs" role="group" aria-label="Chọn hình thức đăng nhập"><button type="button" id="adminMode" class="active" aria-pressed="true">Quản trị viên</button><button type="button" id="memberMode" aria-pressed="false">Thành viên</button></div>
+        <div id="googlePane" class="stack"><p class="sub">Dùng Gmail để tạo nhóm riêng hoặc đăng nhập vào nhóm của bạn.</p><button type="button" id="googleLogin" class="btn google-button block"><span class="google-mark" aria-hidden="true">G</span> Tiếp tục với Google</button><p class="sub privacy-hint">Nhóm mới bắt đầu trống. Không có tài khoản mặc định và không cần đặt mật khẩu quản trị.</p></div>
+        <form id="loginForm" class="stack" hidden>
+          <label class="field">Mã nhóm<input name="group_code" required maxlength="16" minlength="16" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="Mã do Admin cung cấp"></label>
+          <label class="field">Tên đăng nhập<input name="username" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+          <label class="field">Mật khẩu<span class="password-field"><input name="password" id="loginPassword" type="password" required autocomplete="current-password"><button type="button" id="showPassword" class="btn icon" aria-label="Hiện mật khẩu" data-icon="eye"></button></span></label>
+          <button class="btn primary block" type="submit">Đăng nhập <span data-icon="arrow"></span></button>
+        </form>
+        <p class="login-device-info" id="loginDeviceInfo"></p>
+        <p id="loginError" class="error" role="alert"></p>
+        <div id="loginTheme"></div>
+        <div class="login-help" id="loginHelp">Admin đăng ký bằng Gmail. Thành viên dùng mã nhóm và tài khoản do Admin cấp. Dữ liệu chỉ chia sẻ trong nhóm được cấp quyền.</div><footer class="copyright login-copyright">© 2026 Nguyen Duy Thien</footer>
+      </div>
+    </div>
+  </section>
+  <div id="app" hidden>
+    <header class="topbar"><div class="top-inner">
+      <div class="brand"><img class="brand-mark brand-logo" src="./icon-192.png" alt="">NoTTeam</div>
+      <div class="top-actions"><div class="profile" id="profile"></div><button type="button" id="auditBell" hidden class="btn icon outline audit-bell" data-action="audit" aria-label="Lịch sử và thông báo" title="Lịch sử và thông báo"><span data-icon="bell"></span><span class="audit-count" id="auditCount" hidden></span></button><button type="button" id="noticeBell" hidden class="btn icon outline audit-bell" data-action="notices" aria-label="Thông báo"><span data-icon="bell"></span><span class="audit-count" id="noticeCount" hidden></span></button><button type="button" class="btn icon outline" data-action="settings" aria-label="Cài đặt" title="Cài đặt" data-icon="settings"></button></div>
+    </div></header>
+    <div class="sync-strip"><span id="syncStatus" class="sync-status" role="status" aria-live="polite"></span><button type="button" data-action="manual-sync" class="sync-button" aria-label="Đồng bộ ngay" title="Đồng bộ ngay">Đồng bộ ngay</button></div><main id="content" tabindex="-1"></main>
+    <div class="nav-wrap"><div class="nav-rail-brand"><img class="brand-mark brand-logo" src="./icon-192.png" alt="">NoTTeam</div><nav class="nav" id="nav" aria-label="Điều hướng chính"></nav><div class="rail-note">NoTTeam · v1.0</div></div>
+  </div>
+  <dialog id="modal" class="dialog" aria-labelledby="modalTitle"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="importFile" class="file-input" accept=".json,application/json">
+<script src="./config.js"></script>
+<script>
+'use strict';
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS = {
+  bell:'<path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-3 9h18c-1-2-3-3-3-9m-8 12a2 2 0 0 0 4 0"/>',
+  history:'<path d="M3 12a9 9 0 1 1 3 6.7M3 4v8h8m1-5v5l3 2"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18m-13 5h2m4 0h2m-8 3h2"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/>',
+  pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  shield:'<path d="m12 22-5-3c-3-2-4-5-4-8V5l9-3 9 3v6c0 3-1 6-4 8l-5 3Z"/><path d="m8 12 3 3 5-6"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3-1 3-2 1-3-.5-1 3 2 2v3l-2 2 1 3 3-.5 2 1 1 3h4l1-3 2-1 3 .5 1-3-2-2v-3l2-2-1-3-3 .5-2-1-1-3z"/>',
+  check:'<path d="m5 12 4 4L19 6"/>',
+  x:'<path d="m6 6 12 12M18 6 6 18"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="m15 5 4 4M4 20l4-.8L20 7a2.8 2.8 0 0 0-4-4L4.8 15 4 20Z"/>',
+  trash:'<path d="M3 6h18M8 6V3h8v3m3 0-1 15H6L5 6m5 4v7m4-7v7"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  phone:'<path d="M22 16v3a2 2 0 0 1-2 2A19 19 0 0 1 3 4a2 2 0 0 1 2-2h3l2 5-3 2a15 15 0 0 0 8 8l2-3z"/>',
+  cake:'<path d="M3 13h18v8H3zm0 4 3 2 3-2 3 2 3-2 3 2 3-2M12 13V8M8 8v5m8-5v5M12 5c2-2 0-4 0-4s-2 2 0 4Z"/>',
+  note:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h4"/>',
+  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  left:'<path d="m15 18-6-6 6-6"/>',
+  right:'<path d="m9 18 6-6-6-6"/>',
+  logout:'<path d="M10 17l5-5-5-5m5 5H3m11-9h7v18h-7"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>',
+  moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>',
+  monitor:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+  sparkle:'<path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+  upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/>',
+  key:'<circle cx="8" cy="15" r="5"/><path d="m12 11 8-8 2 2-2 2 1 1-2 2-1-1-5 5"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeoff:'<path d="m3 3 18 18M10 5.2a9 9 0 0 1 2-.2c6 0 10 7 10 7a15 15 0 0 1-3 3.5M6 6a16 16 0 0 0-4 6s4 7 10 7c1 0 2-.2 3-.6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/>',
+  contact:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M7 17a5 5 0 0 1 10 0"/>'
+};
+const icon=(name,small=false)=>'<svg class="ico'+(small?' small-ico':'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[name]||'')+'</svg>';
+function decorate(root=document){$$('[data-icon]',root).forEach(e=>{e.innerHTML=icon(e.dataset.icon);});}
+decorate();
+const THEME='notteam-theme', SESSION='notteam-v1-session';
+const DAYS=['Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy','Chủ nhật'];
+const SHORT=['T2','T3','T4','T5','T6','T7','CN'];
+const SLOTS=['Sáng','Chiều','Tối'];
+const STATES=['Chưa chọn','Rảnh','Bận'];
+const TABS=[['schedule','Rảnh/Bận','grid'],['events','Hẹn hò','pin'],['calendar','Lịch','calendar'],['contacts','Liên lạc','contact'],['notices','Thông báo','bell'],['admin','Quản trị','shield']];
+const LISTS=['members','events','notes'];
+const clone=x=>JSON.parse(JSON.stringify(x));
+const initial=()=>({version:2,members:[],events:[],notes:[],accounts:[]});
+let db=initial(),baseData={version:2,members:[],events:[],notes:[]},revision=0,pending=[],cloudSession=null,sessionID=null,accountList=[],syncing=false,syncAgain=false,conflictCount=0,lastSync=0,syncTimer=null,offline=false,syncError='';
+let auditDeviceID=null,auditDeviceName="";
+let auditMeta=null,auditItems=[],auditLoading=false,auditMarking=false,auditError='',auditKind='all',auditOnlyUnread=false,auditHasMore=false,auditLoadedLatest=0,auditRequest=0;
+const cfg=window.NOTTEAM_CLOUD||{};
+const projectURL=String(cfg.url||'').replace(/\/+$/,'');
+const publicKey=String(cfg.key||'').trim();
+function publicKeyOK(key){
+  if(/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))return true;
+  try{const p=JSON.parse(atob(key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return key.split('.').length===3&&p.role==='anon';}catch{return false;}
+}
+const configured=/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(projectURL)&&publicKeyOK(publicKey);
+const messages={permission:'Quản trị viên đã khóa quyền chỉnh sửa mục này. Bạn vẫn có thể xem dữ liệu.',finalized:'Lịch hẹn đã được Admin chốt. Thành viên không thể sửa hoặc xóa.',device:'Mã thiết bị đã đổi. Đăng nhập lại trên trình duyệt này để nhận diện thiết bị mới.',gmail:'Chỉ chấp nhận tài khoản Google có địa chỉ @gmail.com đã xác minh.',limit:'Nhóm đã đạt giới hạn 100 tài khoản thành viên.',login:'Mã nhóm, tên đăng nhập hoặc mật khẩu không đúng.',locked:'Đăng nhập tạm khóa. Hãy thử lại sau 10 phút.',auth:'Phiên đăng nhập đã hết hạn hoặc bị thu hồi. Vui lòng đăng nhập lại.',forbidden:'Bạn không có quyền thực hiện thao tác này.',invalid:'Dữ liệu không hợp lệ hoặc vượt giới hạn của nhóm.',password:'Mật khẩu cần ít nhất 10 ký tự và tối đa 72 byte.',duplicate:'Tên đăng nhập đã tồn tại.',notfound:'Không tìm thấy tài khoản.',conflict:'Dữ liệu vừa được chỉnh sửa trên thiết bị khác.'};
+class CloudError extends Error{constructor(code,msg){super(msg||messages[code]||'Không thể kết nối máy chủ.');this.code=code;}}
+async function rpc(name,payload,accessToken=null){
+  if(!configured)throw new CloudError('config','Chưa kết nối Supabase. Hãy nhờ quản trị viên hoàn thành thiết lập.');
+  let response;
+  try{response=await fetch(projectURL+'/rest/v1/rpc/'+name,{method:'POST',headers:{'apikey':publicKey,'Content-Type':'application/json','Accept':'application/json',...(accessToken?{'Authorization':'Bearer '+accessToken}:!publicKey.startsWith('sb_publishable_')?{'Authorization':'Bearer '+publicKey}:{})},body:JSON.stringify(payload),cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});}
+  catch{throw new CloudError('network','Không thể kết nối máy chủ. Kiểm tra mạng rồi thử lại.');}
+  let body;try{body=await response.json();}catch{throw new CloudError('network','Máy chủ trả về phản hồi không hợp lệ.');}
+  if(!response.ok){if(response.status===404||body.code==='PGRST202')throw new CloudError('setup','Chưa cài cơ sở dữ liệu. Hãy chạy tệp SQL thiết lập.');throw new CloudError('network','Không thể kết nối cơ sở dữ liệu ('+response.status+').');}
+  if(!body||typeof body.ok!=='boolean')throw new CloudError('network','Phản hồi máy chủ không hợp lệ.');
+  return body;
+}
+const DEVICE_KEY='notteam-device-v1';
+let deviceBoundToken=null,deviceBinding=null;
+function detectPlatform(){
+  const ua=String(navigator.userAgent||''),data=navigator.userAgentData;
+  const touch=Number(navigator.maxTouchPoints||0)>1;
+  let os=/iPhone/i.test(ua)?'iPhone':/iPad/i.test(ua)||(/Macintosh/i.test(ua)&&touch)?'iPad':/iPod/i.test(ua)?'iPod':/Android/i.test(ua)?'Android':/Windows/i.test(ua)?'Windows':/CrOS/i.test(ua)?'ChromeOS':/Macintosh|Mac OS/i.test(ua)?'macOS':/Linux/i.test(ua)?'Linux':String(data?.platform||'Thiết bị');
+  let browser=/EdgiOS|EdgA|Edg\//i.test(ua)?'Edge':/OPR\/|OPiOS/i.test(ua)?'Opera':/SamsungBrowser/i.test(ua)?'Samsung Internet':/CriOS|Chrome\//i.test(ua)?'Chrome':/FxiOS|Firefox\//i.test(ua)?'Firefox':/Safari/i.test(ua)?'Safari':'Trình duyệt';
+  if((navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)&&!(/Chrome|Edge|Firefox|Samsung Internet/i.test(browser)))browser='Ứng dụng web';
+  return (os+' · '+browser).slice(0,100);
+}
+function newDeviceID(){
+  const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);
+  return Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');
+}
+function cleanModel(value){
+  const m=String(value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  return !m||/^(K|unknown|generic|android|arm|linux|windows|iPhone|iPad|Mobile|wv|[a-z]{2}[-_][a-z]{2})$/i.test(m)?'':m;
+}
+function legacyModel(){
+  const ua=String(navigator.userAgent||'');
+  const section=ua.match(/\([^)]*Android[^)]*\)/i)?.[0]||'';
+  const parts=section.slice(1,-1).split(';').map(v=>v.trim());
+  const i=parts.findIndex(v=>/^Android\b/i.test(v));
+  if(i<0)return '';
+  for(const part of parts.slice(i+1)){
+    const m=cleanModel(part.replace(/\s*Build\/.*$/i,''));
+    if(m)return m;
+  }
+  return '';
+}
+function getDevice(){
+  const platform=detectPlatform();let stored;
+  try{stored=JSON.parse(localStorage.getItem(DEVICE_KEY)||'null');}catch{}
+  const id=(stored&&/^[a-f0-9]{32}$/.test(stored.id))?stored.id:newDeviceID();
+  const model=legacyModel(),profile={id,model,name:model||platform,platform};
+  persistDevice(profile);return profile;
+}
+function persistDevice(profile){try{localStorage.setItem(DEVICE_KEY,JSON.stringify(profile));}catch{}}
+let deviceProfile=getDevice();
+function deviceSuffix(id){return /^[a-f0-9]{32}$/.test(String(id))?String(id).slice(0,8).toUpperCase():'—';}
+function deviceDescription(){return (deviceProfile.model?deviceProfile.model+' · ':'')+deviceProfile.platform+' · Mã '+deviceSuffix(deviceProfile.id)+' · Admin có thể xem trong nhật ký.';}
+function refreshLoginDevice(){const info=$('#loginDeviceInfo');if(info)info.textContent=deviceDescription();}
+const deviceReady=(async()=>{
+  try{
+    const api=navigator.userAgentData;
+    if(api?.getHighEntropyValues){
+      const v=await Promise.race([api.getHighEntropyValues(['model']),new Promise(resolve=>setTimeout(()=>resolve({}),1000))]);
+      const model=cleanModel(v?.model)||deviceProfile.model;
+      deviceProfile={...deviceProfile,model,name:model||deviceProfile.platform};persistDevice(deviceProfile);refreshLoginDevice();
+    }
+  }catch{}
+  return deviceProfile;
+})();
+async function ensureDevice(active){
+  await deviceReady;
+  if(!active||active!==cloudSession?.token)throw new CloudError('auth');
+  if(deviceBoundToken===active)return;
+  if(deviceBinding?.token===active)return deviceBinding.promise;
+  const promise=(async()=>{
+    const result=await rpc('nt_device',{p_token:active,p_device:deviceProfile});
+    if(active!==cloudSession?.token)throw new CloudError('auth');
+    if(!result.ok)throw new CloudError(result.code);
+    deviceBoundToken=active;
+  })();
+  deviceBinding={token:active,promise};
+  try{await promise;}finally{if(deviceBinding?.promise===promise)deviceBinding=null;}
+}
+
+// Group notices and confirmed-event state. Server owns all confirmation/read state.
+const PERM_KEYS=['availability','events','notes','contacts'];
+const PERM_LABELS={availability:'Rảnh / Bận',events:'Lịch hẹn & lịch',notes:'Ghi chú chung',contacts:'Liên lạc & sinh nhật'};
+const PERM_DESCS={availability:'Đổi trạng thái rảnh, bận của thành viên.',events:'Thêm, sửa, xóa lịch hẹn chưa chốt trong Hẹn hò và Lịch.',notes:'Thêm, sửa, xóa ghi chú chung.',contacts:'Sửa số điện thoại và ngày sinh trong danh bạ.'};
+let permissionRows=[],permissionDefaults=null,permissionLoading=false,permissionError='',permissionRequest=0;
+function normalizedRules(r){return r&&PERM_KEYS.every(k=>typeof r[k]==='boolean')?Object.fromEntries(PERM_KEYS.map(k=>[k,r[k]])):null;}
+function canEdit(k){return isAdmin()||groupMeta?.permissions?.[k]===true;}
+function opArea(op){return op.list==='events'?'events':op.list==='notes'?'notes':op.list==='members'?(op.field==='slots'?'availability':['phone','birthday'].includes(op.field)?'contacts':null):null;}
+function allowedOp(op,rules){const area=opArea(op);return area!==null&&rules?.[area]===true;}
+function lockPill(k){return canEdit(k)?'':'<span class="pill locked-pill">'+icon('shield',true)+' Chỉ xem</span>';}
+function lockNotice(k){return canEdit(k)?'':'<div class="info-box permission-lock">'+icon('shield',true)+' Admin đã khóa chỉnh sửa mục này. Bạn vẫn có thể xem dữ liệu.</div>';}
+let groupMeta=null,groupStamp=0,noticeItems=[],noticeLoading=false,noticeMarking=false,noticeError='',noticeMore=false,noticeRequest=0;
+let deviceRows=[],deviceChecked='',deviceLoading=false,deviceError='',deviceFilter='all',deviceRequest=0,heartbeatBusy=false;
+function resetGroup(){
+  groupMeta=null;groupStamp=0;noticeItems=[];noticeLoading=false;noticeMarking=false;noticeError='';noticeMore=false;++noticeRequest;
+  deviceRows=[];deviceChecked='';deviceLoading=false;deviceError='';deviceFilter='all';++deviceRequest;heartbeatBusy=false;permissionRows=[];permissionDefaults=null;permissionLoading=false;permissionError='';++permissionRequest;
+}
+function parseGroup(g){
+  if(!g||!Array.isArray(g.confirmed)||!['latest','read_through','unread'].every(k=>Number.isSafeInteger(Number(g[k]))&&Number(g[k])>=0))return null;
+  return {latest:Number(g.latest),read_through:Number(g.read_through),unread:Number(g.unread),permissions:normalizedRules(g.permissions),confirmed:g.confirmed.filter(c=>c&&typeof c.event_id==='string').map(c=>({event_id:c.event_id,confirmed_at:String(c.confirmed_at||''),confirmed_by:String(c.confirmed_by||'')}))};
+}
+function acceptGroup(g){
+  const next=parseGroup(g);if(!next)return false;
+  const stamp=Date.parse(g.server_at)||0;
+  if(groupMeta&&(next.latest<groupMeta.latest||next.read_through<groupMeta.read_through||(stamp&&groupStamp&&stamp<groupStamp)))return false;
+  const rightsChanged=!equal(groupMeta?.permissions,next.permissions),changed=!equal(groupMeta,next);groupMeta=next;groupStamp=Math.max(groupStamp,stamp);
+  updateNoticeBadge();
+  if(changed&&user()){
+    if(['events','calendar','admin'].includes(tab)||(rightsChanged&&['schedule','contacts'].includes(tab)))render();
+    if(tab==='notices'&&!noticeLoading&&!noticeMarking)loadNotices(false,true);
+  }
+  return changed;
+}
+function confirmation(id){return groupMeta?.confirmed.find(c=>c.event_id===id)||null;}
+function isConfirmed(id){return !!confirmation(id)&&!pending.some(op=>op.list==='events'&&op.id===id);}
+function eventBadge(e){return isConfirmed(e.id)?'<span class="pill free">'+icon('check',true)+' Đã chốt</span>':'<span class="pill pending-tag">'+icon('clock',true)+' Chờ chốt</span>';}
+function eventCanEdit(e){return isAdmin()||(canEdit('events')&&!confirmation(e.id));}
+function eventActions(e){
+  const can=eventCanEdit(e),closed=isConfirmed(e.id),waiting=pending.some(p=>p.list==='events'&&p.id===e.id);
+  return '<div class="event-actions">'+(can?iconBtn('Sửa lịch hẹn','edit','edit-event',e.id)+iconBtn('Xóa lịch hẹn','trash','delete-event',e.id,true):'')+'</div>'+
+    (isAdmin()?'<div class="event-confirm-row">'+btn(closed?'Bỏ chốt':'Chốt lịch',closed?'x':'check',closed?'unconfirm-event':'confirm-event',closed?'outline':'primary','data-id="'+esc(e.id)+'" '+(waiting?'disabled':''))+(waiting?'<small>Chờ đồng bộ</small>':closed?'<small>Đã gửi thông báo</small>':'<small>Gửi thông báo cho thành viên</small>')+'</div>':'');
+}
+function confirmEvent(id,yes){
+  if(!isAdmin())return;const e=db.events.find(x=>x.id===id);if(!e)return;
+  openForm(yes?'Chốt lịch hẹn':'Bỏ chốt lịch hẹn','<div class="info-box"><strong>'+esc(e.title)+'</strong><p>'+esc(shortDate(e.date))+' · '+esc(e.time)+' · '+esc(e.place)+'</p></div><p class="sub">'+(yes?'Chốt lịch sẽ gửi một thông báo tới tất cả tài khoản Thành viên. Thành viên không thể sửa hoặc xóa lịch đã chốt.':'Thông báo cũ sẽ được đánh dấu không còn hiệu lực. Không gửi thông báo mới cho tới khi chốt lại.')+'</p>',async()=>{
+    if(!isAdmin())throw new CloudError('forbidden');
+    if(pending.length||syncing){scheduleSync(0);throw Error('Hãy đợi dữ liệu đồng bộ xong rồi thử lại.');}
+    const active=cloudSession.token;await ensureDevice(active);
+    const r=await rpc('nt_confirm_event',{p_token:active,p_event_id:id,p_expected:e,p_confirm:yes});
+    if(active!==cloudSession?.token)throw new CloudError('auth');
+    if(!r.ok){if(r.code==='auth')rejectAuth();if(r.code==='conflict'){scheduleSync(0);throw Error('Lịch hẹn vừa thay đổi trên máy khác. Đóng cửa sổ và kiểm tra lại trước khi chốt.');}throw new CloudError(r.code);}
+    acceptGroup(r.group);saveCache();render();notify(yes?(r.already?'Lịch này đã được chốt.':'Đã chốt lịch và gửi thông báo.'):'Đã bỏ chốt lịch.');scheduleSync(0);return true;
+  },yes?'Chốt & gửi':'Bỏ chốt');
+}
+function updateNoticeBadge(){
+  const bell=$('#noticeBell'),badge=$('#noticeCount'),navBadge=$('#navNoticeCount');
+  if(!bell||!badge)return;const member=!!user()&&!isAdmin(),n=member?(groupMeta?.unread||0):0;
+  bell.hidden=!member;badge.hidden=!n;badge.textContent=n>99?'99+':String(n);
+  bell.setAttribute('aria-label',n?'Thông báo thành viên: '+n+' chưa đọc':'Thông báo thành viên');
+  if(navBadge){navBadge.hidden=!n;navBadge.textContent=n>99?'99+':String(n);}
+}
+function noticeRow(r){
+  const event=r.kind==='event',expired=!!r.superseded_at,d=r.event_data||{},unread=!isAdmin()&&!expired&&Number(r.id)>(groupMeta?.read_through||0);
+  const activeEvent=event&&!expired&&isConfirmed(r.event_id)&&db.events.find(e=>e.id===r.event_id);
+  return '<article class="notice-row'+(unread?' unread':'')+(expired?' outdated':'')+'"><span class="audit-icon '+(event?'add':'edit')+'">'+icon(event?'calendar':'bell')+'</span><div class="grow"><div class="notice-top"><span class="pill '+(event?'free':'primary')+'">'+(event?'Lịch đã chốt':'Thông báo chung')+'</span>'+(unread?'<span class="unread-label"><span class="dot"></span> Mới</span>':'')+'</div><h3>'+esc(r.title)+'</h3>'+(expired?'<p class="info-box warn notice-warning">Lịch này đã thay đổi hoặc bị bỏ chốt. Không sử dụng giờ hẹn cũ.</p>':'')+(event?'<div class="event-meta">'+(d.date?'<div>'+icon('calendar',true)+' '+esc(shortDate(d.date))+' · '+esc(d.time||'')+'</div>':'')+(d.place?'<div>'+icon('pin',true)+' '+esc(d.place)+'</div>':'')+'</div>'+(d.note?'<p class="notice-body">'+esc(d.note)+'</p>':''):'<p class="notice-body">'+esc(r.body||'')+'</p>')+'<small class="notice-sender">'+esc(r.sender_name)+' · '+esc(displayTime(r.created_at))+'</small>'+(activeEvent?'<div class="notice-link">'+btn('Xem lịch','calendar','notice-event','outline mini','data-id="'+esc(r.event_id)+'"')+'</div>':'')+'</div></article>';
+}
+function displayTime(value){if(!value)return 'Chưa rõ';const d=new Date(value);return Number.isFinite(d.getTime())?d.toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Chưa rõ';}
+function renderNotices(){
+  const count=groupMeta?.unread||0;
+  return '<div class="page-head"><div><h1>'+(isAdmin()?'Thông báo thành viên':'Thông báo')+'</h1><p class="sub">'+(isAdmin()?'Gửi thông báo chung hoặc chốt lịch trong Hẹn hò.':count?count+' thông báo chưa đọc':'Thông báo từ quản trị viên')+'</p></div>'+(isAdmin()?btn('Soạn tin','plus','notice-compose','primary'):btn('Đọc tất cả','check','notice-mark','outline',(!count||noticeMarking||noticeLoading)?'disabled':''))+'</div><section class="card"><div class="section-head"><div><h2>'+(isAdmin()?'Đã gửi':'Hộp thông báo')+'</h2><p class="sub">'+(isAdmin()?'Thông báo chung không thay thế thao tác chốt lịch.':'Chỉ nhận lịch hẹn khi quản trị viên chốt.')+'</p></div>'+btn('Làm mới','history','notice-refresh','outline mini',noticeLoading?'disabled':'')+'</div>'+(noticeError?'<p class="info-box warn" role="alert">'+esc(noticeError)+'</p>':'')+(noticeLoading&&!noticeItems.length?'<p class="muted">Đang tải…</p>':noticeItems.length?'<div class="notice-list">'+noticeItems.map(noticeRow).join('')+'</div>':empty('bell','Chưa có thông báo',isAdmin()?'Chốt một lịch hẹn hoặc soạn thông báo chung để gửi.':'Thông báo sẽ xuất hiện tại đây khi Admin gửi.'))+(noticeMore?'<div style="margin-top:12px">'+btn('Xem thêm','clock','notice-more','outline block',noticeLoading?'disabled':'')+'</div>':'')+'</section>';
+}
+async function loadNotices(append=false,silent=false){
+  if(!user()||!cloudSession)return;
+  const token=cloudSession.token,id=++noticeRequest,before=append&&noticeItems.length?noticeItems[noticeItems.length-1].id:null;
+  if(!append&&!silent){noticeItems=[];noticeMore=false;}
+  noticeLoading=true;noticeError='';if(tab==='notices'&&!silent)render();let refreshAfter=false;
+  try{
+    await ensureDevice(token);const r=await rpc('nt_notices',{p_token:token,p_before:before,p_limit:50});
+    if(token!==cloudSession?.token||id!==noticeRequest)return;
+    if(!r.ok)throw new CloudError(r.code);if(!Array.isArray(r.items))throw new CloudError('network');
+    acceptGroup(r.group);refreshAfter=!append&&!!parseGroup(r.group)&&!equal(parseGroup(r.group),groupMeta);noticeItems=append?[...noticeItems,...r.items]:r.items;noticeMore=!!r.has_more;saveCache();
+  }catch(err){
+    if(token!==cloudSession?.token||id!==noticeRequest)return;
+    if(err.code==='auth'){rejectAuth();return;}
+    noticeError=err.code==='setup'?'Chưa nâng cấp Supabase v1.0. Hãy liên hệ Admin.':err.message;
+  }finally{if(token===cloudSession?.token&&id===noticeRequest){noticeLoading=false;if(tab==='notices'){render();if(refreshAfter)setTimeout(()=>{if(tab==='notices'&&!noticeLoading&&token===cloudSession?.token)loadNotices(false,true);},100);}updateNoticeBadge();}}
+}
+async function markNotices(){
+  if(isAdmin()||!user()||noticeMarking||noticeLoading||!groupMeta?.unread)return;
+  const token=cloudSession.token,through=groupMeta.latest;noticeMarking=true;render();
+  try{
+    await ensureDevice(token);const r=await rpc('nt_notice_mark',{p_token:token,p_through:through});
+    if(token!==cloudSession?.token)return;if(!r.ok)throw new CloudError(r.code);
+    acceptGroup(r.group);saveCache();notify('Đã đọc thông báo trên thiết bị này.');
+  }catch(err){if(token===cloudSession?.token){if(err.code==='auth')rejectAuth();else notify(err.message);}}
+  finally{if(token===cloudSession?.token){noticeMarking=false;if(tab==='notices')render();}}
+}
+function composeNotice(){
+  if(!isAdmin())return;
+  const requestID=newDeviceID();
+  openForm('Gửi thông báo chung',field('Tiêu đề','title','','required maxlength="100"')+textarea('Nội dung','body','',2000,true)+'<p class="sub">Gửi tới tất cả tài khoản Thành viên. Để thông báo một kèo chính thức, hãy dùng nút Chốt lịch ở trang Hẹn hò.</p>',async v=>{
+    if(!isAdmin())throw new CloudError('forbidden');const title=trim(v.title,100),body=trim(v.body,2000);if(!title||!body)throw Error('Vui lòng nhập tiêu đề và nội dung.');
+    const token=cloudSession.token;await ensureDevice(token);
+    const r=await rpc('nt_send_notice',{p_token:token,p_title:title,p_body:body,p_request_id:requestID});
+    if(token!==cloudSession?.token)throw new CloudError('auth');if(!r.ok){if(r.code==='auth')rejectAuth();throw new CloudError(r.code);}
+    acceptGroup(r.group);saveCache();notify('Đã gửi thông báo cho thành viên.');if(tab==='notices')await loadNotices(false,true);scheduleSync(0);return true;
+  },'Gửi thông báo');
+}
+const PRESENCE_LABELS={online:'Đang hoạt động',idle:'Còn đăng nhập · không hoạt động',signed_out:'Đã đăng xuất / hết phiên'};
+function renderDeviceRow(r){
+  const d=r.device||{},label=d.name||'Thiết bị chưa nhận diện',platform=d.platform||'Trình duyệt không rõ',st=PRESENCE_LABELS[r.status]||'Chưa rõ';
+  return '<article class="presence-row"><span class="device-avatar">'+icon(/iPhone|Android|iPad|iPod/i.test(platform)?'phone':'monitor')+'</span><div class="grow"><div class="presence-title"><h3>'+esc(label)+'</h3><span class="presence-pill '+(r.status==='online'?'online':r.status==='idle'?'idle':'signed-out')+'"><i></i>'+esc(st)+'</span></div><p class="sub">'+esc(r.username)+' · '+(r.role==='admin'?'Quản trị viên':'Thành viên')+'</p><p class="presence-detail">'+esc(platform)+(r.device_id?' · #'+esc(deviceSuffix(r.device_id)):'')+'</p><p class="presence-detail">Hoạt động gần nhất: '+esc(displayTime(r.last_seen_at))+' · '+Number(r.sessions||0)+' phiên còn hiệu lực</p></div>'+(r.device_id&&/^[a-f0-9]{32}$/.test(r.device_id)?iconBtn('Xem lịch sử thiết bị','history','presence-audit',r.device_id):'')+'</article>';
+}
+function renderDevices(){
+  const counts={online:0,idle:0,signed_out:0};for(const r of deviceRows)if(Object.prototype.hasOwnProperty.call(counts,r.status))counts[r.status]++;
+  const rows=deviceRows.filter(r=>deviceFilter==='all'||r.status===deviceFilter);
+  return '<div class="page-head"><div><h1>Thiết bị &amp; phiên đăng nhập</h1><p class="sub">Theo dõi tình trạng trên các tài khoản.</p></div>'+btn('Làm mới','history','presence-refresh','outline',deviceLoading?'disabled':'')+'</div><div class="presence-summary">'+[['online','Đang hoạt động'],['idle','Còn đăng nhập'],['signed_out','Đã thoát / hết hạn']].map(([id,label])=>'<button type="button" class="card presence-stat '+(deviceFilter===id?'selected':'')+'" data-action="presence-filter" data-id="'+id+'"><span class="presence-pill '+(id==='signed_out'?'signed-out':id)+'"><i></i>'+label+'</span><strong>'+counts[id]+'</strong></button>').join('')+'</div><section class="card"><div class="section-head"><div><h2>Danh sách thiết bị</h2><p class="sub">'+(deviceChecked?'Cập nhật: '+esc(displayTime(deviceChecked)):'Chờ dữ liệu từ máy chủ')+'</p></div>'+btn('Tất cả','users','presence-filter','outline mini','data-id="all"')+'</div>'+(deviceError?'<p class="info-box warn" role="alert">'+esc(deviceError)+'</p>':'')+(deviceLoading&&!deviceRows.length?'<p class="muted">Đang tải thiết bị…</p>':rows.length?'<div class="presence-list">'+rows.map(renderDeviceRow).join('')+'</div>':empty('monitor','Không có thiết bị phù hợp','Thiết bị được ghi nhận khi đăng nhập hoặc đồng bộ.'))+'<p class="audit-status" style="margin-top:16px">Đang hoạt động = có tín hiệu từ ứng dụng trong 90 giây gần đây. Còn đăng nhập = phiên máy chủ còn hiệu lực, nhưng không nhận tín hiệu mới. Tắt ứng dụng hoặc mất mạng không đồng nghĩa đã đăng xuất. Nếu đang ngoại tuyến, trạng thái chỉ là kết quả lần tải gần nhất.</p></section>';
+}
+async function loadDevices(silent=false){
+  if(!isAdmin()||!cloudSession||deviceLoading)return;
+  const token=cloudSession.token,id=++deviceRequest;deviceLoading=true;deviceError='';if(tab==='devices'&&!silent)render();
+  try{
+    await ensureDevice(token);const r=await rpc('nt_presence',{p_token:token});
+    if(token!==cloudSession?.token||id!==deviceRequest||!isAdmin())return;
+    if(!r.ok)throw new CloudError(r.code);if(!Array.isArray(r.items))throw new CloudError('network');
+    deviceRows=r.items;deviceChecked=r.checked_at;
+  }catch(err){if(token===cloudSession?.token&&id===deviceRequest){if(err.code==='auth'){rejectAuth();return;}deviceError=err.code==='setup'?'Chưa nâng cấp Supabase v1.0.':err.message;}}
+  finally{if(token===cloudSession?.token&&id===deviceRequest){deviceLoading=false;if(tab==='devices')render();}}
+}
+async function lightHeartbeat(){
+  if(heartbeatBusy||!cloudSession||document.hidden)return;
+  const token=cloudSession.token;heartbeatBusy=true;
+  try{await ensureDevice(token);const r=await rpc('nt_heartbeat',{p_token:token});if(token!==cloudSession?.token)return;if(!r.ok){if(r.code==='auth')rejectAuth();return;}acceptGroup(r.group);saveCache();}
+  catch(err){if(token===cloudSession?.token&&err.code==='auth')rejectAuth();}
+  finally{if(token===cloudSession?.token)heartbeatBusy=false;}
+}
+
+function dataOnly(o){return {version:2,members:clone(o.members),events:clone(o.events),notes:clone(o.notes)};}
+function equal(a,b){if(a===b)return true;if(a==null||b==null||typeof a!==typeof b)return false;if(typeof a!=='object')return false;if(Array.isArray(a)!==Array.isArray(b))return false;const ka=Object.keys(a).sort(),kb=Object.keys(b).sort();return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&equal(a[k],b[k]));}
+// Patch individual records/fields/slots. Different users' independent changes are merged.
+function diff(before,after){
+  const ops=[];
+  for(const list of LISTS){
+    const a=new Map(before[list].map(x=>[x.id,x])),b=new Map(after[list].map(x=>[x.id,x]));
+    for(const id of new Set([...a.keys(),...b.keys()])){
+      const old=a.get(id)||null,next=b.get(id)||null;
+      if(!old||!next){if(!equal(old,next))ops.push({list,id,field:null,old:clone(old),next:clone(next)});continue;}
+      for(const field of Object.keys(next).filter(k=>k!=='id')){
+        if(field==='slots'){for(let i=0;i<21;i++)if(old.slots[i]!==next.slots[i])ops.push({list,id,field:'slots',slot:i,old:old.slots[i],next:next.slots[i]});}
+        else if(!equal(old[field],next[field]))ops.push({list,id,field,old:clone(old[field]),next:clone(next[field])});
+      }
+    }
+  }
+  return ops;
+}
+function merge(data,ops){
+  const result=clone(data);let conflicts=0;
+  for(const op of ops){
+    if(!LISTS.includes(op.list))continue;
+    const list=result[op.list],index=list.findIndex(x=>x.id===op.id),item=index<0?null:list[index];
+    if(op.field===null){
+      if(equal(item,op.next))continue;
+      if(!equal(item,op.old)){conflicts++;continue;}
+      if(op.next===null)list.splice(index,1);else if(index<0)list.push(clone(op.next));else list[index]=clone(op.next);
+      continue;
+    }
+    if(!item){conflicts++;continue;}
+    const allowed=op.list==='members'?['name','phone','birthday','slots']:op.list==='events'?['title','place','date','time','note']:['title','body','updated','author'];
+    if(!allowed.includes(op.field))continue;
+    if(op.field==='slots'&&(!Number.isInteger(op.slot)||op.slot<0||op.slot>20))continue;
+    const current=op.field==='slots'?item.slots[op.slot]:item[op.field];
+    if(equal(current,op.next))continue;
+    if(!equal(current,op.old)){conflicts++;continue;}
+    if(op.field==='slots')item.slots[op.slot]=op.next;else item[op.field]=clone(op.next);
+  }
+  return {data:result,conflicts};
+}
+const cacheKey=()=>cloudSession?'notteam-v1-cache:'+projectURL+':'+cloudSession.cacheID:null;
+function saveCache(){
+  if(!cloudSession)return false;
+  try{sessionStorage.setItem(cacheKey(),JSON.stringify({baseData,revision,pending,accountList,user:cloudSession.user,workspace:cloudSession.workspace,lastSync,conflictCount,groupMeta}));return true;}
+  catch{syncError='Không lưu được bộ nhớ offline.';updateSync();return false;}
+}
+function updateSync(){
+  const e=$('#syncStatus');if(!e)return;
+  const count=pending.length;
+  let text=syncing?'Đang đồng bộ…':syncError?syncError:offline?'Ngoại tuyến':lastSync?'Đã đồng bộ':'Chờ đồng bộ';
+  if(count)text+=' · '+count+' thay đổi chờ gửi';
+  if(conflictCount)text+=' · '+conflictCount+' xung đột (đã giữ bản máy chủ)';
+  e.textContent=text;e.className='sync-status '+((offline||syncError||conflictCount)?'sync-warn':'sync-ok');
+  e.title='Dữ liệu được kiểm tra và đồng bộ khoảng 5 giây một lần khi đang mở ứng dụng.';
+}
+function change(fn){
+  if(!user())return false;
+  if(!revision){notify('Hãy đợi tải dữ liệu từ máy chủ trước.');return false;}
+  const previous=clone(db);fn();
+  try{validate(dataOnly(db));}catch(err){db=previous;notify(err.message);return false;}
+  const ops=diff(previous,db);if(!ops.length)return true;
+  if(!isAdmin()&&ops.some(op=>!allowedOp(op,groupMeta?.permissions))){db=previous;notify(messages.permission);return false;}
+  if(pending.length+ops.length>10000){db=previous;notify('Quá nhiều thay đổi chưa đồng bộ. Hãy kết nối mạng.');return false;}
+  pending.push(...ops);
+  if(!saveCache()){pending.splice(-ops.length);db=previous;notify('Không lưu được. Kiểm tra bộ nhớ trình duyệt.');return false;}
+  render();scheduleSync(200);return true;
+}
+function scheduleSync(delay=0){clearTimeout(syncTimer);syncTimer=setTimeout(()=>sync(),delay);}
+function snapshot(response){
+  const data=validate(response.data);
+  if(!response.workspace||typeof response.workspace.id!=='string'||typeof response.workspace.code!=='string'||(cloudSession.workspace&&cloudSession.workspace.id!==response.workspace.id)||!response.user||!['admin','member'].includes(response.user.role)||!Array.isArray(response.accounts)||!Number.isInteger(response.revision))throw new CloudError('network','Dữ liệu máy chủ không hợp lệ.');
+  baseData=data;revision=response.revision;accountList=response.accounts.map(a=>({id:String(a.id),username:String(a.username),role:a.role}));cloudSession.user={id:String(response.user.id),username:String(response.user.username),role:response.user.role};
+  sessionID=cloudSession.user.id;cloudSession.workspace=response.workspace;try{sessionStorage.setItem(SESSION,JSON.stringify(cloudSession));}catch{}
+  db={...merge(baseData,pending).data,accounts:clone(accountList)};
+  lastSync=Date.now();offline=false;syncError='';acceptGroup(response.group);saveCache();acceptAuditMeta(response.audit);
+}
+function rejectAuth(){clearSession();closeModal();render();$('#loginError').textContent=messages.auth;notify(messages.auth);}
+function clearSession(){
+  resetAudit();resetGroup();deviceBoundToken=null;deviceBinding=null;
+  const k=cacheKey();if(k){try{sessionStorage.removeItem(k);}catch{}}
+  try{sessionStorage.removeItem(SESSION);}catch{}
+  cloudSession=null;sessionID=null;db=initial();baseData=dataOnly(db);accountList=[];pending=[];revision=0;lastSync=0;conflictCount=0;syncError='';clearTimeout(syncTimer);
+}
+function setCloudSession(token,u,workspace,expires){
+  cloudSession={token,user:u,workspace,cacheID:uuid(),projectURL,expires:Number.isFinite(Date.parse(expires))?Date.parse(expires):Date.now()+7*86400000};
+  sessionID=u.id;
+  try{sessionStorage.setItem(SESSION,JSON.stringify(cloudSession));}catch{}
+}
+function recoverSession(){
+  if(!configured)return;
+  try{
+    const s=JSON.parse(sessionStorage.getItem(SESSION)||'null');
+    if(!s||s.projectURL!==projectURL||!s.token||!s.user||!s.workspace?.id||Date.now()>s.expires){if(s?.cacheID)sessionStorage.removeItem('notteam-v1-cache:'+projectURL+':'+s.cacheID);sessionStorage.removeItem(SESSION);return;}
+    cloudSession=s;sessionID=s.user.id;
+    const c=JSON.parse(sessionStorage.getItem(cacheKey())||'null');
+    if(c&&c.user?.id===sessionID&&c.workspace?.id===s.workspace.id){baseData=validate(c.baseData);revision=c.revision;pending=Array.isArray(c.pending)?c.pending:[];accountList=Array.isArray(c.accountList)?c.accountList:[s.user];db={...merge(baseData,pending).data,accounts:clone(accountList)};lastSync=c.lastSync||0;conflictCount=c.conflictCount||0;groupMeta=parseGroup(c.groupMeta);}
+    else db={...initial(),accounts:[s.user]};
+    offline=true;syncError='Đang kiểm tra phiên';
+  }catch{clearSession();}
+}
+async function sync(){
+  if(!cloudSession||!configured)return false;
+  if(Date.now()>cloudSession.expires){rejectAuth();return false;}
+  if(syncing){syncAgain=true;return false;}
+  // Avoid replacing the underlying form while the user is entering information.
+  if(modal.open&&!pending.length&&revision){await lightHeartbeat();return true;}
+  const active=cloudSession.token;
+  syncing=true;syncAgain=false;updateSync();
+  const before=clone(db);
+  try{
+    await ensureDevice(active);
+    let server=await rpc('nt_get',{p_token:active});
+    if(cloudSession?.token!==active)return false;
+    if(!server.ok)throw new CloudError(server.code);
+    for(let attempt=0;attempt<4;attempt++){
+      if(!isAdmin()&&pending.length){
+        const rules=normalizedRules(server.group?.permissions);
+        if(!rules)throw new CloudError('setup','Admin cần hoàn tất SQL thiết lập NoTTeam trước khi gửi thay đổi.');
+        const countBefore=pending.length;
+        pending=pending.filter(op=>allowedOp(op,rules));
+        if(countBefore!==pending.length){conflictCount+=countBefore-pending.length;notify('Admin đã khóa một số mục. Thay đổi chưa gửi của các mục đó đã dùng bản máy chủ.');}
+      }
+      // If another administrator finalized an event while a member was offline, discard only those rejected event edits.
+      if(!isAdmin()&&Array.isArray(server.group?.confirmed)){
+        const locked=new Set(server.group.confirmed.map(c=>c.event_id));
+        const oldCount=pending.length;pending=pending.filter(op=>op.list!=='events'||!locked.has(op.id));
+        if(oldCount!==pending.length){conflictCount+=oldCount-pending.length;notify('Lịch đã chốt trên máy khác. Các thay đổi của lịch này đã dùng bản máy chủ.');}
+      }
+      const count=pending.length, batch=pending.slice(0,count), latest=validate(server.data);
+      if(!count){snapshot(server);break;}
+      const merged=merge(latest,batch);
+      if(equal(latest,merged.data)){
+        pending.splice(0,count);conflictCount+=merged.conflicts;snapshot(server);
+        if(merged.conflicts)notify(merged.conflicts+' thay đổi trùng đã dùng bản máy chủ. Kiểm tra lại.');
+        break;
+      }
+      const response=await rpc('nt_write',{p_token:active,p_revision:server.revision,p_data:merged.data});
+      if(cloudSession?.token!==active)return false;
+      if(response.code==='conflict'||response.code==='permission'){server=response;continue;}
+      if(response.code==='finalized'){server=await rpc('nt_get',{p_token:active});if(cloudSession?.token!==active)return false;if(!server.ok)throw new CloudError(server.code);continue;}
+      if(!response.ok)throw new CloudError(response.code);
+      pending.splice(0,count);conflictCount+=merged.conflicts;snapshot(response);
+      if(merged.conflicts)notify(merged.conflicts+' thay đổi trùng đã dùng bản máy chủ. Kiểm tra lại.');
+      break;
+    }
+    if(!equal(before,db))render();
+    return true;
+  }catch(err){
+    if(cloudSession?.token!==active)return false;
+    if(err.code==='auth'){const hadPending=pending.length;rejectAuth();if(hadPending)$('#loginError').textContent=messages.auth+' '+hadPending+' thay đổi chưa được gửi do phiên không còn hiệu lực.';return false;}
+    offline=err.code==='network';syncError=offline?'Ngoại tuyến':(err.message||'Lỗi đồng bộ');return false;
+  }finally{
+    syncing=false;updateSync();
+    if(cloudSession?.token===active&&(syncAgain||(pending.length&&!offline&&!syncError)))scheduleSync(500);
+  }
+}
+async function accountAction(args){
+  if(!isAdmin())throw Error(messages.forbidden);
+  if(syncing||pending.length){scheduleSync(0);throw Error('Hãy đợi dữ liệu đồng bộ xong rồi thử lại.');}
+  const active=cloudSession.token;
+  await ensureDevice(active);
+  const r=await rpc('nt_account',{p_token:active,...args});
+  if(cloudSession?.token!==active)throw Error(messages.auth);
+  if(!r.ok){if(r.code==='auth')rejectAuth();throw new CloudError(r.code);}
+  snapshot(r);render();updateSync();return true;
+}
+async function logoutCloud(){
+  if(!cloudSession)return;
+  if(pending.length){scheduleSync(0);notify('Còn thay đổi chưa đồng bộ. Kết nối mạng và đợi đồng bộ xong trước khi đăng xuất.');return;}
+  const active=cloudSession.token;
+  try{await ensureDevice(active);}catch{}
+  try{const r=await rpc('nt_logout',{p_token:active});if(!r.ok&&r.code!=='auth')throw new CloudError(r.code);}catch(err){if(cloudSession?.token===active)notify('Chưa đăng xuất trên máy chủ. Hãy kết nối mạng và thử lại.');return;}
+  if(cloudSession?.token!==active)return;
+  clearSession();closeModal();tab='schedule';$('#loginError').textContent='';render();window.scrollTo(0,0);notify('Đã đăng xuất.');
+}
+
+const dayIndex=()=> (new Date().getDay()+6)%7;
+const pad=n=>String(n).padStart(2,'0');
+function dateKey(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function dateLabel(s){return parseDate(s).toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});}
+function shortDate(s){return s?parseDate(s).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'}):'Chưa cập nhật';}
+function validDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number(s.slice(0,4))>=1000&&dateKey(parseDate(s))===s;}
+function timeOK(s){return typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s);}
+function uuid(){return crypto.randomUUID?crypto.randomUUID():'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
+function trim(s,n){return String(s??'').trim().slice(0,n);}
+function validate(input){
+  if(!input||![1,2].includes(input.version)||!Array.isArray(input.members)||!Array.isArray(input.events)||!Array.isArray(input.notes))throw Error('Tệp không đúng định dạng NoTTeam.');
+  if(input.members.length>100||input.events.length>2000||input.notes.length>2000)throw Error('Tệp quá lớn.');
+  const text=(x,max,required=false)=>{if(typeof x!=='string'||x.length>max||(required&&!x.trim()))throw Error('Dữ liệu văn bản không hợp lệ.');return x;};
+  const recordID=x=>text(x,100,true);
+  const member=x=>{if(!x||!Array.isArray(x.slots)||x.slots.length!==21||x.slots.some(s=>!Number.isInteger(s)||s<0||s>2))throw Error('Lịch rảnh/bận không hợp lệ.');if(x.birthday!==''&&!validDate(x.birthday))throw Error('Ngày sinh không hợp lệ.');const phone=text(x.phone,40);if(phone&&!/^[+\d().\s-]+$/.test(phone))throw Error('Số điện thoại không hợp lệ.');return {id:recordID(x.id),name:text(x.name,80,true),phone,birthday:x.birthday,slots:[...x.slots]};};
+  const event=x=>{if(!x||!validDate(x.date)||!timeOK(x.time))throw Error('Ngày hoặc giờ hẹn không hợp lệ.');return{id:recordID(x.id),title:text(x.title,100,true),place:text(x.place,160,true),date:x.date,time:x.time,note:text(x.note,1000)};};
+  const note=x=>{if(!x||typeof x.updated!=='string'||!Number.isFinite(Date.parse(x.updated)))throw Error('Ngày ghi chú không hợp lệ.');return{id:recordID(x.id),title:text(x.title,100,true),body:text(x.body,3000,true),updated:x.updated,author:text(x.author,40)};};
+  const data={version:2,members:input.members.map(member),events:input.events.map(event),notes:input.notes.map(note)};
+  if(new TextEncoder().encode(JSON.stringify(data)).length>1800000)throw Error('Dữ liệu vượt giới hạn 1,8 MB.');
+  for(const list of [data.members,data.events,data.notes])if(new Set(list.map(o=>o.id)).size!==list.length)throw Error('Có mã dữ liệu bị trùng.');
+  return data;
+}
+let tab='schedule',selectedDay=dayIndex(),calendarYear=new Date().getFullYear(),calendarDate=dateKey(),eventFilter='upcoming',contactQuery='';
+const user=()=>cloudSession?.user||null;
+const isAdmin=()=>user()?.role==='admin';
+function theme(){try{return localStorage.getItem(THEME)||'auto';}catch{return 'auto';}}
+function applyTheme(value){if(value==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=value;const dark=value==='dark'||value==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches;document.querySelector('meta[name="theme-color"]').content=dark?'#111520':'#f4f6fa';}
+function themeControl(){return '<div class="theme-controls" aria-label="Chủ đề">'+[['light','Sáng','sun'],['dark','Tối','moon'],['auto','Tự động','monitor']].map(([v,label,i])=>'<button type="button" data-theme-choice="'+v+'" class="'+(theme()===v?'active':'')+'" aria-pressed="'+(theme()===v)+'">'+icon(i,true)+' '+label+'</button>').join('')+'</div>';}
+applyTheme(theme());matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>applyTheme(theme()));
+$('#loginTheme').innerHTML=themeControl();
+let toastTimer;
+function notify(s){$('#toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',3500);}
+function avatar(name,id=''){const letters=String(name).split(/\s+/).filter(Boolean).slice(0,2).map(v=>v[0]).join('').toUpperCase();return '<span class="avatar" aria-hidden="true">'+esc(letters||'?')+'</span>';}
+function btn(label,i,action,kind='',extra=''){return '<button type="button" class="btn '+kind+'" data-action="'+action+'" '+extra+'>'+icon(i,true)+' '+esc(label)+'</button>';}
+function iconBtn(label,i,action,id='',danger=false){return '<button type="button" class="btn icon '+(danger?'danger':'')+'" data-action="'+action+'" data-id="'+esc(id)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+icon(i,true)+'</button>';}
+function empty(i,title,copy,action='',actionLabel=''){return '<div class="empty"><div class="empty-icon">'+icon(i)+'</div><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p>'+(action?btn(actionLabel,'plus',action,'primary'):'')+'</div>';}
+function render(){
+  updateSync();const u=user();$('#login').hidden=!!u;$('#app').hidden=!u;
+  if(!u){$('#loginTheme').innerHTML=themeControl();refreshLoginDevice();updateAuditBadge();updateNoticeBadge();return;}
+  if(['admin','audit','devices','permissions'].includes(tab)&&!isAdmin())tab='schedule';
+  const activeTab=(['audit','devices','permissions'].includes(tab)||(isAdmin()&&tab==='notices'))?'admin':tab;
+  $('#profile').innerHTML=avatar(u.username)+'<div><div class="profile-name">'+esc(u.username)+'</div><div class="profile-role">'+(isAdmin()?'Quản trị viên':'Thành viên')+' · '+esc(cloudSession?.workspace?.name||'Nhóm của bạn')+'</div></div>';
+  $('#nav').innerHTML=TABS.filter(t=>t[0]==='admin'?isAdmin():t[0]==='notices'?!isAdmin():true).map(([key,label,i])=>'<button type="button" data-tab="'+key+'" class="'+(activeTab===key?'active':'')+'" '+(activeTab===key?'aria-current="page"':'')+'>'+icon(i)+'<span>'+label+'</span>'+(key==='notices'?'<span id="navNoticeCount" class="nav-notice-count" hidden></span>':'')+'</button>').join('');
+  $('#content').innerHTML=({schedule:renderSchedule,events:renderEvents,calendar:renderCalendar,contacts:renderContacts,admin:renderAdmin,audit:renderAudit,notices:renderNotices,devices:renderDevices,permissions:renderPermissions}[tab])()+'<div class="footer">NoTTeam v1.0 · Dữ liệu đồng bộ trực tuyến<span class="copyright">© 2026 Nguyen Duy Thien</span></div>';
+  updateAuditBadge();updateNoticeBadge();
+}
+function go(x){tab=x;if(['admin','audit','devices','permissions'].includes(tab)&&!isAdmin())tab='schedule';if(tab==='audit')loadAudit();else if(tab==='notices')loadNotices();else if(tab==='devices'){render();loadDevices();}else if(tab==='permissions'){render();loadPermissions();}else render();window.scrollTo({top:0,behavior:'auto'});}
+const OAUTH_KEY='notteam-google-pkce';
+function setLoginMode(mode){const admin=mode==='admin';$('#googlePane').hidden=!admin;$('#loginForm').hidden=admin;for(const [id,active] of [['#adminMode',admin],['#memberMode',!admin]]){const el=$(id);el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));}$('#loginError').textContent='';}
+$('#adminMode').addEventListener('click',()=>setLoginMode('admin'));
+$('#memberMode').addEventListener('click',()=>setLoginMode('member'));
+function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function redirectURL(){return location.origin+location.pathname;}
+function beginSignedIn(r){
+  if(!r.ok)throw new CloudError(r.code);
+  if(typeof r.token!=='string'||!/^[a-f0-9]{64}$/.test(r.token)||!r.workspace||!r.user)throw new CloudError('network','Phản hồi đăng nhập không hợp lệ.');
+  clearSession();setCloudSession(r.token,r.user,r.workspace,r.expires_at);deviceBoundToken=r.token;
+  try{snapshot(r);}catch(err){clearSession();throw err;}
+  $('#loginForm').reset();refreshLoginDevice();go(r.user.role==='admin'&&!r.workspace.name?'admin':'schedule');notify('Đăng nhập thành công.');
+}
+$('#googleLogin').addEventListener('click',async()=>{
+  const btn=$('#googleLogin'),error=$('#loginError');error.textContent='';btn.disabled=true;
+  try{
+    if(!configured)throw new CloudError('config','Ứng dụng chưa được kết nối Supabase.');
+    if(!crypto.subtle||location.protocol!=='https:'&&location.hostname!=='localhost')throw Error('Cần mở ứng dụng qua HTTPS để đăng nhập Google.');
+    const verifier=base64url(crypto.getRandomValues(new Uint8Array(48)));
+    const challenge=base64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
+    sessionStorage.setItem(OAUTH_KEY,JSON.stringify({verifier,projectURL,redirect:redirectURL(),created:Date.now()}));
+    const url=new URL(projectURL+'/auth/v1/authorize');
+    url.search=new URLSearchParams({provider:'google',redirect_to:redirectURL(),code_challenge:challenge,code_challenge_method:'s256',prompt:'select_account'}).toString();
+    location.assign(url.href);
+  }catch(err){error.textContent=err.message;btn.disabled=false;}
+});
+async function finishGoogle(){
+  const u=new URL(location.href),q=u.searchParams,hash=new URLSearchParams(u.hash.slice(1)); 
+  if(!q.has('code')&&!q.has('error')&&!hash.has('error')&&!hash.has('access_token'))return false;
+  // Delete sensitive callback params from address bar immediately, even on errors.
+  history.replaceState(null,'',u.pathname);
+  const error=$('#loginError');const btn=$('#googleLogin');btn.disabled=true;
+  try{
+    setLoginMode('admin');
+    if(q.has('error')||hash.has('error'))throw Error('Google không hoàn tất đăng nhập. Hãy thử lại.');
+    const code=q.get('code');let flow=null;
+    try{flow=JSON.parse(sessionStorage.getItem(OAUTH_KEY)||'null');}finally{sessionStorage.removeItem(OAUTH_KEY);}
+    if(!code||!flow||flow.projectURL!==projectURL||flow.redirect!==redirectURL()||Date.now()-flow.created>10*60*1000)throw Error('Phiên Google không còn hợp lệ. Hãy đăng nhập lại.');
+    if(!configured)throw Error('Ứng dụng chưa được kết nối Supabase.');
+    const response=await fetch(projectURL+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{apikey:publicKey,'Content-Type':'application/json'},body:JSON.stringify({auth_code:code,code_verifier:flow.verifier}),cache:'no-store'});
+    const auth=await response.json();
+    if(!response.ok||typeof auth.access_token!=='string')throw Error('Không thể xác thực bằng Google. Hãy thử lại.');
+    await deviceReady;
+    const r=await rpc('nt_google_login',{p_device:deviceProfile},auth.access_token);
+    beginSignedIn(r);
+    // Native OAuth access/refresh tokens are never persisted in the browser by this app.
+  }catch(err){clearSession();render();error.textContent=err.message;}
+  finally{btn.disabled=false;}
+  return true;
+}
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.currentTarget,submit=$('button[type=submit]',f),error=$('#loginError');error.textContent='';submit.disabled=true;
+  try{
+    if(!configured)throw new CloudError('config','Ứng dụng chưa kết nối Supabase.');
+    const username=f.username.value.trim().toLowerCase(),password=f.password.value,group=f.group_code.value.trim().toUpperCase();
+    if(!/^[A-F0-9]{16}$/.test(group))throw new CloudError('login');
+    await deviceReady;
+    const r=await rpc('nt_login_device',{p_group_code:group,p_username:username,p_password:password,p_device:deviceProfile});
+    beginSignedIn(r);
+  }catch(err){error.textContent=err.code==='setup'?'Quản trị viên cần chạy SQL thiết lập NoTTeam.':err.message;}
+  finally{submit.disabled=false;}
+});
+$('#showPassword').addEventListener('click',()=>{const p=$('#loginPassword'),show=p.type==='password';p.type=show?'text':'password';$('#showPassword').innerHTML=icon(show?'eyeoff':'eye');$('#showPassword').setAttribute('aria-label',show?'Ẩn mật khẩu':'Hiện mật khẩu');});
+function statFor(indices){let f=0,b=0,u=0;for(const m of db.members)for(const i of indices){const v=m.slots[i];if(v===1)f++;else if(v===2)b++;else u++;}return{f,b,u,total:f+b+u};}
+const percentage=(n,d)=>d?Math.round(n/d*100):0;
+const bar=s=>'<div class="bar" role="img" aria-label="Rảnh '+percentage(s.f,s.total)+'%, bận '+percentage(s.b,s.total)+'%, chưa chọn '+percentage(s.u,s.total)+'%"><span class="f" style="width:'+percentage(s.f,s.total)+'%"></span><span class="b" style="width:'+percentage(s.b,s.total)+'%"></span><span class="u" style="width:'+percentage(s.u,s.total)+'%"></span></div>';
+function renderSchedule(){
+  const n=db.members.length,indices=[selectedDay*3,selectedDay*3+1,selectedDay*3+2],stats=indices.map(i=>statFor([i])),dayStats=statFor(indices),weekStats=Array.from({length:21},(_,i)=>statFor([i])),max=Math.max(0,...weekStats.map(x=>x.f)),best=weekStats.map((s,i)=>({s,i})).filter(({s})=>max>0&&s.f===max);
+  const bestText=best.length?best.slice(0,3).map(({i})=>DAYS[Math.floor(i/3)]+' · '+SLOTS[i%3]).join(' / ')+(best.length>3?' và '+(best.length-3)+' buổi khác':''):'Chưa có khung giờ được chọn rảnh';
+  const summary='<div class="card"><div class="section-head"><div><h2>Tổng kết ngày</h2><p class="sub">'+DAYS[selectedDay]+' · '+n+' thành viên × 3 buổi</p></div></div><div class="stats">'+[['Rảnh',dayStats.f,'free','check'],['Bận',dayStats.b,'busy','x'],['Chưa chọn',dayStats.u,'','clock']].map(([name,v,c,i])=>'<div class="stat '+c+'"><div class="stat-title">'+icon(i,true)+name+'</div><strong>'+v+'</strong><small>'+percentage(v,dayStats.total)+'%</small></div>').join('')+'</div><div style="margin-top:13px">'+bar(dayStats)+'</div><p class="sub" style="font-size:12px;margin:8px 0 12px">Tổng theo lượt thành viên-buổi, không phải số người duy nhất.</p><h3>Theo từng buổi</h3>'+stats.map((s,j)=>'<div class="summary-slot"><strong>'+SLOTS[j]+'</strong>'+bar(s)+'<div class="numbers"><span class="text-green">'+s.f+' ✓</span><span class="text-red">'+s.b+' ✕</span><span class="text-green">'+percentage(s.f,s.total)+'%</span><span class="text-red">'+percentage(s.b,s.total)+'%</span></div></div>').join('')+'</div>';
+  const table=n?'<table class="table"><thead><tr><th scope="col">Thành viên</th>'+SLOTS.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+db.members.map(m=>'<tr><td><div class="member-cell">'+avatar(m.name,m.id)+'<span class="member-name">'+esc(m.name)+'</span></div></td>'+indices.map((i,j)=>{let s=m.slots[i];return '<td><button class="toggle" data-action="toggle-slot" data-id="'+esc(m.id)+'" data-slot="'+i+'" data-state="'+s+'" '+(canEdit('availability')?'':'disabled aria-disabled="true"')+' aria-label="'+esc(m.name+', '+DAYS[selectedDay]+', '+SLOTS[j]+': '+STATES[s]+(canEdit('availability')?'. Chạm để đổi':'. Chỉ xem'))+'" title="'+STATES[s]+'">'+(s===1?icon('check'):s===2?icon('x'):'<span class="dash">—</span>')+'</button></td>';}).join('')+'</tr>').join('')+'</tbody><tfoot><tr><td><strong>Tổng</strong><br><small>Người</small></td>'+stats.map(s=>'<td><strong class="text-green">'+s.f+' rảnh</strong><br><span class="text-red">'+s.b+' bận</span><br><small>'+percentage(s.f,s.total)+'% rảnh</small></td>').join('')+'</tr></tfoot></table>':empty('users','Chưa có thành viên','Quản trị viên có thể thêm người vào nhóm.');
+  const week='<div class="card"><div class="section-head"><div><h2>Cả tuần</h2><p class="sub">Số người rảnh / '+n+' · chạm để xem ngày</p></div></div><div class="week-list"><div class="weekrow"><span></span>'+SLOTS.map(x=>'<span style="text-align:center">'+x+'</span>').join('')+'</div>'+DAYS.map((d,i)=>'<div class="weekrow"><span>'+d+'</span>'+SLOTS.map((s,j)=>{const k=i*3+j,v=weekStats[k].f;return '<button type="button" data-day="'+i+'" class="heat '+(v>0&&v===max?'hot ':'')+(selectedDay===i?'selected':'')+'" title="'+d+' '+s+': '+v+' rảnh, '+weekStats[k].b+' bận">'+v+'/'+n+'</button>';}).join('')+'</div>').join('')+'</div></div>';
+  return '<div class="page-head"><div><h1>Rảnh / Bận</h1><p class="sub">Chọn thời gian thuận tiện cho cả nhóm.</p></div><span class="pill primary">'+icon('users',true)+' '+n+' người</span></div>'+lockNotice('availability')+'<div class="hero"><div><div class="tag">'+icon('sparkle',true)+' Khung giờ tốt nhất</div><h2>'+esc(bestText)+'</h2><p>'+(max?'Đông người rảnh nhất trong tuần':(canEdit('availability')?'Chạm vào bảng lịch để cập nhật thời gian.':'Chưa có thành viên chọn rảnh.'))+'</p></div><div class="hero-num">'+max+'/'+n+'<small>người rảnh</small></div></div><div class="schedule-grid"><div class="card"><div class="section-head"><div><h2>Lịch trong tuần</h2><p class="sub">'+(canEdit('availability')?'Chọn ngày, rồi chạm để đổi trạng thái.':'Chọn ngày để xem trạng thái.')+'</p></div></div><div class="day-switch">'+DAYS.map((d,i)=>'<button type="button" class="'+(i===selectedDay?'active':'')+'" data-day="'+i+'" aria-pressed="'+(i===selectedDay)+'"><strong>'+SHORT[i]+'</strong><span class="day-long">'+d.replace('Thứ ','')+'</span><span class="day-short">'+(i===dayIndex()?'Hôm nay':'&nbsp;')+'</span></button>').join('')+'</div><div class="legend" style="margin-bottom:9px"><span><span class="text-green">'+icon('check',true)+'</span> Rảnh</span><span><span class="text-red">'+icon('x',true)+'</span> Bận</span><span>— Chưa chọn</span></div>'+table+'</div><div class="stack">'+summary+week+'</div></div>';
+}
+function renderEvents(){
+  const now=dateKey()+'T'+pad(new Date().getHours())+':'+pad(new Date().getMinutes());
+  const events=[...db.events].sort((a,b)=>(a.date+'T'+a.time).localeCompare(b.date+'T'+b.time));
+  const display=events.filter(e=>eventFilter==='all'||(eventFilter==='pending'?!isConfirmed(e.id):(e.date+'T'+e.time)>=now));
+  return '<div class="page-head"><div><h1>Hẹn hò</h1><p class="sub">Đề xuất lịch hẹn; chỉ Admin chốt lịch và gửi thông báo.</p></div>'+(canEdit('events')?btn('Thêm kèo','plus','add-event','primary'):lockPill('events'))+'</div>'+lockNotice('events')+'<div class="two-col"><section class="card"><div class="section-head"><div><h2>Lịch hẹn</h2><p class="sub">'+events.length+' lịch hẹn đã lưu</p></div></div><div class="seg event-seg"><button data-filter="upcoming" class="'+(eventFilter==='upcoming'?'active':'')+'">Sắp tới</button><button data-filter="all" class="'+(eventFilter==='all'?'active':'')+'">Tất cả</button><button data-filter="pending" class="'+(eventFilter==='pending'?'active':'')+'">Chờ chốt</button></div><div class="list">'+(display.length?display.map(e=>{const d=parseDate(e.date);return '<article class="event-card"><div class="event-date"><strong>'+d.getDate()+'</strong>Thg '+(d.getMonth()+1)+'</div><div class="grow"><div class="event-title-line"><h3>'+esc(e.title)+'</h3>'+eventBadge(e)+'</div><div class="event-meta"><div class="row">'+icon('clock',true)+'<span>'+esc(e.time)+' · '+esc(shortDate(e.date))+'</span></div><div class="row">'+icon('pin',true)+'<span>'+esc(e.place)+'</span></div></div>'+(e.note?'<p class="event-note">'+esc(e.note)+'</p>':'')+'</div>'+eventActions(e)+'</article>';}).join(''):empty('calendar','Chưa có lịch hẹn '+(eventFilter==='upcoming'?'sắp tới':''),'Thêm một cuộc hẹn để cả nhóm có thể lên kế hoạch.',canEdit('events')?'add-event':null,'Tạo lịch hẹn'))+'</div></section><section class="card"><div class="section-head"><div><h2>Ghi chú chung</h2><p class="sub">Những điều cần nhớ</p></div>'+(canEdit('notes')?btn('Thêm','plus','add-note','mini'):lockPill('notes'))+'</div>'+lockNotice('notes')+'<div class="list">'+(db.notes.length?[...db.notes].sort((a,b)=>b.updated.localeCompare(a.updated)).map(n=>'<article class="note"><h3>'+esc(n.title)+'</h3><p>'+esc(n.body)+'</p><div class="between"><small>'+esc(n.author)+' · '+new Date(n.updated).toLocaleDateString('vi-VN')+'</small><div class="row">'+(canEdit('notes')?iconBtn('Sửa ghi chú','edit','edit-note',n.id)+iconBtn('Xóa ghi chú','trash','delete-note',n.id,true):'')+'</div></div></article>').join(''):empty('note','Chưa có ghi chú','Ghi lại việc chung, ý tưởng đi chơi hoặc thông tin cần nhớ.',canEdit('notes')?'add-note':null,'Viết ghi chú'))+'</div></section></div>';
+}
+function birthdaysAt(key){return db.members.filter(m=>m.birthday&&m.birthday.slice(5)===key.slice(5));}
+function eventsAt(key){return db.events.filter(e=>e.date===key).sort((a,b)=>a.time.localeCompare(b.time));}
+function dayDetails(key){
+  const b=birthdaysAt(key),e=eventsAt(key);
+  return '<div class="section-head"><div><h2>'+esc(dateLabel(key))+'</h2><p class="sub">'+(b.length+e.length)+' sự kiện</p></div>'+(canEdit('events')?btn('Thêm hẹn','plus','add-calendar-event','mini primary'):lockPill('events'))+'</div><div class="calendar-items">'+(b.length||e.length?b.map(m=>'<div class="calendar-item">'+icon('cake')+'<div><strong>Sinh nhật '+esc(m.name)+'</strong><div class="muted">Sinh nhật thành viên</div></div></div>').join('')+e.map(x=>'<div class="calendar-item">'+icon('calendar')+'<div class="grow"><strong>'+esc(x.title)+'</strong><div class="muted">'+esc(x.time)+' · '+esc(x.place)+'</div>'+eventBadge(x)+'</div>'+(eventCanEdit(x)?iconBtn('Sửa lịch hẹn','edit','edit-event',x.id):'')+'</div>').join(''):'<p class="muted">Không có sinh nhật hay lịch hẹn vào ngày này.</p>')+'</div>';
+}
+function renderCalendar(){
+  let months='';
+  const today=dateKey();
+  for(let m=0;m<12;m++){
+    const start=(new Date(calendarYear,m,1).getDay()+6)%7, num=new Date(calendarYear,m+1,0).getDate();
+    let cells=['T2','T3','T4','T5','T6','T7','CN'].map(d=>'<span class="weekday">'+d+'</span>').join('')+'<span></span>'.repeat(start);
+    for(let day=1;day<=num;day++){const key=calendarYear+'-'+pad(m+1)+'-'+pad(day),b=birthdaysAt(key),e=eventsAt(key);const desc=key+(b.length?', sinh nhật '+b.map(x=>x.name).join(', '):'')+(e.length?', lịch hẹn '+e.map(x=>x.title).join(', '):'');cells+='<button class="daycell '+(key===today?'today ':'')+(key===calendarDate?'selected ':'')+(b.length||e.length?'marked':'')+'" data-date="'+key+'" title="'+esc(desc)+'" aria-label="'+esc(desc)+'" aria-pressed="'+(key===calendarDate)+'">'+day+'<span class="marks">'+(b.length?'<i class="birthday"></i>':'')+(e.length?'<i class="appointment"></i>':'')+'</span></button>';}
+    months+='<section class="card month '+(calendarYear===new Date().getFullYear()&&m===new Date().getMonth()?'current':'')+'"><h3>Tháng '+(m+1)+'</h3><div class="month-days">'+cells+'</div></section>';
+  }
+  return '<div class="page-head calendar-head"><div><h1>Lịch</h1><p class="sub">Sinh nhật và các cuộc hẹn trong năm.</p></div><div class="calendar-toolbar">'+iconBtn('Năm trước','left','year-prev')+'<span class="calendar-year">'+calendarYear+'</span>'+iconBtn('Năm sau','right','year-next')+btn('Năm nay','calendar','year-now','outline mini')+'</div></div><div class="legend"><span><i class="birthday"></i> Sinh nhật</span><span><i class="appointment"></i> Lịch hẹn</span><span>Chạm ngày để xem chi tiết</span></div><section class="card calendar-detail" id="calendarDetail">'+dayDetails(calendarDate)+'</section><div class="month-grid">'+months+'</div>';
+}
+function renderContactCards(){
+  const q=contactQuery.toLocaleLowerCase('vi'),list=db.members.filter(m=>(m.name+' '+m.phone).toLocaleLowerCase('vi').includes(q));
+  return list.length?list.map(m=>'<article class="card contact">'+avatar(m.name,m.id)+'<div class="grow"><h3>'+esc(m.name)+'</h3><div class="contact-rows"><div class="row">'+icon('phone',true)+'<span>'+esc(m.phone||'Chưa có số điện thoại')+'</span></div><div class="row">'+icon('cake',true)+'<span>'+esc(m.birthday?shortDate(m.birthday):'Chưa có ngày sinh')+'</span></div></div><div class="contact-actions">'+(m.phone?'<a class="btn primary" href="tel:'+esc(m.phone.replace(/[^+\d]/g,''))+'">'+icon('phone',true)+' Gọi</a>':'<button class="btn" disabled>'+icon('phone',true)+' Gọi</button>')+(canEdit('contacts')?btn('Sửa','edit','edit-contact','','data-id="'+esc(m.id)+'"'):'')+'</div></div></article>').join(''):'<div class="card">'+empty('contact','Không tìm thấy thành viên','Thử tìm theo tên hoặc số điện thoại.')+'</div>';
+}
+function renderContacts(){return '<div class="page-head"><div><h1>Liên lạc</h1><p class="sub">Danh bạ và sinh nhật của '+db.members.length+' thành viên.</p></div>'+(isAdmin()?btn('Thêm','plus','add-member','primary'):'')+'</div>'+lockNotice('contacts')+'<label class="contact-search">'+icon('search')+'<input id="contactSearch" type="search" placeholder="Tìm tên hoặc số điện thoại" value="'+esc(contactQuery)+'" aria-label="Tìm thành viên"></label><div class="contacts" id="contactCards">'+renderContactCards()+'</div>';}
+function acceptPermissions(r){
+  const defaults=normalizedRules(r?.defaults);
+  if(!defaults||!Array.isArray(r?.accounts))throw new CloudError('network','Dữ liệu phân quyền không hợp lệ.');
+  const rows=r.accounts.map(a=>({id:String(a.id),username:String(a.username),rules:normalizedRules(a.rules),custom:a.custom===true}));
+  if(rows.some(a=>!a.rules))throw new CloudError('network','Dữ liệu phân quyền không hợp lệ.');
+  permissionDefaults=defaults;permissionRows=rows;permissionError='';
+}
+async function loadPermissions(){
+  if(!isAdmin()||permissionLoading)return;
+  const active=cloudSession.token,req=++permissionRequest;permissionLoading=true;permissionError='';if(tab==='permissions')render();
+  try{
+    await ensureDevice(active);
+    const r=await rpc('nt_permissions',{p_token:active});
+    if(active!==cloudSession?.token||req!==permissionRequest)return;
+    if(!r.ok)throw new CloudError(r.code);
+    acceptPermissions(r);
+  }catch(err){if(active===cloudSession?.token&&req===permissionRequest){if(err.code==='auth')rejectAuth();else permissionError=err.message;}}
+  finally{if(active===cloudSession?.token&&req===permissionRequest){permissionLoading=false;if(tab==='permissions')render();}}
+}
+function permissionChips(rules){
+  return '<div class="permission-chips">'+PERM_KEYS.map(k=>'<span class="perm-chip '+(rules[k]?'allowed':'locked')+'">'+icon(rules[k]?'check':'shield',true)+' '+esc(PERM_LABELS[k])+' <span>· '+(rules[k]?'Cho sửa':'Chỉ xem')+'</span></span>').join('')+'</div>';
+}
+function renderPermissions(){
+  return '<div class="page-head"><div><h1>Phân quyền chỉnh sửa</h1><p class="sub">Quản lý từng mục mà Thành viên được phép thay đổi.</p></div>'+btn('Quản trị','shield','permission-back','outline')+'</div><div class="info-box permission-lock">'+icon('shield',true)+' Admin luôn có toàn quyền. Mục bị khóa vẫn xem được. Quyền của tài khoản dùng chung áp dụng cho mọi thiết bị của tài khoản đó.</div>'+(permissionError?'<div class="info-box warn">'+esc(permissionError)+'</div>':'')+'<section class="card permission-card"><div class="section-head"><div><h2>Mặc định cho thành viên</h2><p class="sub">Áp dụng cho tài khoản mới và tài khoản sử dụng mặc định.</p></div>'+(permissionDefaults?btn('Áp dụng tất cả','edit','permission-all','primary'):'')+'</div>'+(permissionDefaults?permissionChips(permissionDefaults):'<p class="sub">'+(permissionLoading?'Đang tải…':'Chưa tải được phân quyền.')+'</p>')+'</section><section class="card permission-card"><div class="section-head"><div><h2>Từng tài khoản</h2><p class="sub">'+permissionRows.length+' tài khoản Thành viên</p></div>'+btn('Làm mới','history','permission-refresh','outline',permissionLoading?'disabled':'')+'</div><div class="permission-list">'+(permissionRows.length?permissionRows.map(a=>'<article class="permission-account"><div class="permission-account-head">'+avatar(a.username,a.id)+'<div class="grow"><h3>'+esc(a.username)+'</h3><p class="sub">'+(a.custom?'Quyền riêng':'Theo mặc định')+'</p></div>'+btn('Chỉnh quyền','edit','permission-account','outline','data-id="'+esc(a.id)+'"')+'</div>'+permissionChips(a.rules)+(a.custom?'<div class="permission-reset">'+btn('Dùng mặc định','history','permission-inherit','mini','data-id="'+esc(a.id)+'"')+'</div>':'')+'</article>').join(''):'<p class="sub">'+(permissionLoading?'Đang tải…':'Không có tài khoản thành viên.')+'</p>')+'</div></section>';
+}
+function permissionForm(scope,id=null){
+  if(!isAdmin()||!permissionDefaults)return;
+  const account=permissionRows.find(a=>a.id===id);
+  if(scope!=='all'&&!account)return;
+  const rules=scope==='all'?permissionDefaults:account.rules;
+  const title=scope==='all'?'Phân quyền tất cả thành viên':scope==='inherit'?'Dùng quyền mặc định':'Phân quyền · '+account.username;
+  const body=(scope==='all'?'<div class="info-box warn">Áp dụng bộ quyền này cho mọi tài khoản Thành viên hiện tại và tương lai, thay thế tất cả thiết lập quyền riêng.</div>':scope==='inherit'?'<div class="info-box">Tài khoản '+esc(account.username)+' sẽ sử dụng bộ quyền mặc định của nhóm.</div>':'<div class="info-box">Chỉ thay đổi quyền của tài khoản '+esc(account.username)+'.</div>')+(scope==='inherit'?permissionChips(permissionDefaults):'<div class="permission-switches">'+PERM_KEYS.map(k=>'<label class="permission-switch"><span><strong>'+esc(PERM_LABELS[k])+'</strong><small>'+esc(PERM_DESCS[k])+'</small></span><input type="checkbox" name="'+k+'" '+(rules[k]?'checked':'')+' aria-label="Cho phép chỉnh sửa '+esc(PERM_LABELS[k])+'"><span class="permission-track"></span></label>').join('')+'</div><p class="sub">Bật: cho chỉnh sửa. Tắt: chỉ xem. Lịch đã chốt vẫn chỉ Admin được sửa.</p>');
+  openForm(title,body,async values=>{
+    if(!isAdmin())throw new CloudError('forbidden');
+    const active=cloudSession.token;
+    await ensureDevice(active);
+    ++permissionRequest;permissionLoading=false;
+    const next=scope==='inherit'?permissionDefaults:Object.fromEntries(PERM_KEYS.map(k=>[k,values[k]==='on']));
+    const r=await rpc('nt_set_permissions',{p_token:active,p_scope:scope,p_account:id,p_rules:next});
+    if(active!==cloudSession?.token)throw new CloudError('auth');
+    if(!r.ok)throw new CloudError(r.code);
+    acceptPermissions(r);notify('Đã cập nhật phân quyền.');render();scheduleSync(0);return true;
+  });
+}
+function groupPanel(){
+  const w=cloudSession?.workspace;if(!w||!isAdmin())return '';
+  return '<section class="card group-card"><div class="section-head"><div><h2>'+esc(w.name||'Không gian mới')+'</h2><p class="sub">Nhóm riêng · '+esc(w.email||'Gmail quản trị')+'</p></div>'+btn('Đặt tên','edit','rename-group','outline mini')+'</div><div class="group-code"><div><div class="sub">Mã nhóm cho thành viên</div><strong>'+esc(w.code)+'</strong></div>'+btn('Sao chép','contact','copy-group','outline mini')+'</div><p class="sub">Cung cấp mã nhóm, tên đăng nhập và mật khẩu cho thành viên. Mã nhóm không thay thế mật khẩu.</p></section>';
+}
+function renameGroup(){
+  if(!isAdmin())return;
+  openForm('Tên nhóm',field('Tên nhóm','name',cloudSession.workspace.name||'','required maxlength="80"'),async v=>{
+    const name=trim(v.name,80);if(!name)throw Error('Nhập tên nhóm.');
+    const active=cloudSession.token;await ensureDevice(active);
+    const response=await rpc('nt_rename_workspace',{p_token:active,p_name:name});
+    if(active!==cloudSession?.token)throw new CloudError('auth');
+    if(!response.ok)throw new CloudError(response.code);snapshot(response);render();notify('Đã lưu tên nhóm.');return true;
+  });
+}
+async function copyGroup(){
+  if(!isAdmin())return;const code=cloudSession.workspace.code;
+  try{await navigator.clipboard.writeText(code);notify('Đã sao chép mã nhóm.');}catch{openInfo('Mã nhóm','<label class="field">Sao chép mã bên dưới<input readonly value="'+esc(code)+'" onclick="this.select()"></label>');}
+}
+function renderAdmin(){
+  return '<div class="page-head"><div><h1>Quản trị</h1><p class="sub">Quản lý tài khoản và thành viên của nhóm.</p></div><span class="pill primary">'+icon('shield',true)+' Admin</span></div>'+groupPanel()+'<section class="card audit-launch"><span class="audit-lead">'+icon('bell')+'</span><div class="grow"><h2>Lịch sử &amp; thông báo</h2><p class="sub" id="auditAdminCount">Kiểm tra lịch sử hoạt động của nhóm</p></div>'+btn('Xem lịch sử','history','audit','outline')+'</section><div class="admin-tools">'+[['monitor','Thiết bị','Trạng thái đăng nhập và hoạt động','devices'],['bell','Thông báo thành viên','Soạn và xem thông báo đã gửi','notices'],['calendar','Chốt lịch','Xem các kèo đang chờ chốt','confirm-list'],['shield','Phân quyền','Khóa hoặc mở quyền chỉnh sửa từng mục','permissions']].map(([i,h,p,a])=>'<button type="button" class="card admin-tool" data-action="'+a+'"><span class="tool-icon">'+icon(i)+'</span><span><h3>'+h+'</h3><p>'+p+'</p></span></button>').join('')+'</div><div class="admin-grid"><section class="card"><div class="section-head"><div><h2>Thành viên</h2><p class="sub">'+db.members.length+' người trong nhóm</p></div>'+btn('Thêm','plus','add-member','primary mini')+'</div><div class="admin-list">'+(db.members.length?db.members.map(m=>'<div class="admin-row">'+avatar(m.name,m.id)+'<div class="grow"><h3>'+esc(m.name)+'</h3><small>'+esc(m.phone||'Chưa có số điện thoại')+'</small></div><div class="actions">'+iconBtn('Sửa thành viên','edit','edit-member',m.id)+iconBtn('Xóa thành viên','trash','delete-member',m.id,true)+'</div></div>').join(''):empty('users','Chưa có thành viên','Thêm thành viên để bắt đầu.'))+'</div></section><div class="stack"><section class="card"><div class="section-head"><div><h2>Tài khoản</h2><p class="sub">'+db.accounts.length+' tài khoản · '+db.accounts.filter(a=>a.role==='admin').length+' quản trị</p></div>'+btn('Thêm','plus','add-account','primary mini')+'</div><div class="admin-list">'+db.accounts.map(a=>'<div class="admin-row">'+avatar(a.username,a.id)+'<div class="grow"><h3>'+esc(a.username)+(a.id===sessionID?' <small>(Bạn)</small>':'')+'</h3><small>'+ (a.role==='admin'?'Quản trị viên':'Thành viên')+'</small></div><div class="actions">'+(a.role==='member'?iconBtn('Đổi mật khẩu','key','password-account',a.id)+iconBtn('Xóa tài khoản','trash','delete-account',a.id,true):'<span class="pill primary">Google</span>')+'</div></div>').join('')+'</div></section><section class="card"><div class="section-head"><div><h2>Sao lưu dữ liệu</h2><p class="sub">Xuất hoặc khôi phục từ JSON</p></div></div><div class="stack">'+btn('Xuất bản sao JSON','download','export','block')+btn('Nhập bản sao JSON','upload','import','block outline')+'<div class="info-box">Dữ liệu chỉ dùng chung trong nhóm này. Các nhóm khác không thể xem. Sao lưu JSON chỉ gồm lịch, thành viên và ghi chú; không chứa mật khẩu, nhật ký, thông báo hay trạng thái chốt.</div></div></section></div></div>';
+}
+const AUDIT_KINDS={all:'Mọi hoạt động',availability:'Rảnh / bận',member:'Thành viên & liên lạc',event:'Lịch hẹn',note:'Ghi chú',account:'Tài khoản',session:'Đăng nhập / xuất'};
+const AUDIT_FIELDS={name:'Tên',phone:'Số điện thoại',birthday:'Sinh nhật',title:'Tiêu đề',place:'Địa điểm',date:'Ngày hẹn',time:'Giờ hẹn',note:'Ghi chú',body:'Nội dung',updated:'Thời điểm cập nhật',author:'Người sửa'};
+function resetAudit(){auditDeviceID=null;auditDeviceName='';auditMeta=null;auditItems=[];auditLoading=false;auditMarking=false;auditError='';auditKind='all';auditOnlyUnread=false;auditHasMore=false;auditLoadedLatest=0;++auditRequest;}
+function acceptAuditMeta(meta){
+  if(!isAdmin()){resetAudit();updateAuditBadge();return;}
+  const valid=meta&&['latest','read_through','unread'].every(k=>Number.isSafeInteger(Number(meta[k]))&&Number(meta[k])>=0);
+  const next=valid?{latest:Number(meta.latest),read_through:Number(meta.read_through),unread:Number(meta.unread)}:null;
+  // Ignore stale responses returned out of order from two simultaneous requests.
+  if(next&&auditMeta&&(next.latest<auditMeta.latest||next.read_through<auditMeta.read_through))return;
+  const changed=!equal(auditMeta,next);auditMeta=next;updateAuditBadge();
+  if(changed&&tab==='audit'&&!auditLoading&&!auditMarking)render();
+}
+function updateAuditBadge(){
+  const bell=$('#auditBell'),count=$('#auditCount');if(!bell||!count)return;
+  const admin=isAdmin();bell.hidden=!admin;const n=admin?(auditMeta?.unread||0):0;
+  count.hidden=!n;count.textContent=n>99?'99+':String(n);bell.setAttribute('aria-label',n?'Lịch sử và '+n+' thông báo mới':'Lịch sử và thông báo');
+  const msg=$('#auditAdminCount');if(msg)msg.textContent=auditMeta?(n?n+' thông báo chưa đọc':'Không có thông báo mới'):'Kiểm tra lịch sử hoạt động của nhóm';
+}
+async function loadAudit(append=false){
+  if(!isAdmin()||!cloudSession)return;
+  const active=cloudSession.token,id=++auditRequest,kind=auditKind,unread=auditOnlyUnread;
+  const before=append&&auditItems.length?auditItems[auditItems.length-1].id:null;
+  if(!append){auditItems=[];auditHasMore=false;}
+  auditLoading=true;auditError='';if(tab==='audit')render();
+  try{
+    const r=await rpc('nt_audit_device',{p_token:active,p_before:before,p_limit:50,p_kind:kind,p_unread:unread,p_device_id:auditDeviceID});
+    if(active!==cloudSession?.token||id!==auditRequest||!isAdmin())return;
+    if(!r.ok)throw new CloudError(r.code);
+    if(!Array.isArray(r.items)||!r.audit)throw new CloudError('network');
+    acceptAuditMeta(r.audit);auditItems=append?[...auditItems,...r.items]:r.items;auditHasMore=!!r.has_more;
+    if(!append)auditLoadedLatest=Number(r.audit.latest);
+  }catch(e){
+    if(id!==auditRequest||active!==cloudSession?.token)return;
+    if(e.code==='auth'){rejectAuth();return;}
+    auditError=e.code==='setup'?'Chưa cài bản nâng cấp SQL v1.0. Hãy nhờ Admin chạy tệp upgrade-v1.0.sql trên dự án Supabase hiện tại.':(e.message||'Không thể tải lịch sử.');
+  }finally{
+    if(id===auditRequest&&active===cloudSession?.token){auditLoading=false;if(tab==='audit')render();updateAuditBadge();}
+  }
+}
+async function markAudit(){
+  if(!isAdmin()||auditMarking||auditLoading||!auditMeta?.unread)return;
+  const active=cloudSession.token,through=auditMeta.latest;auditMarking=true;if(tab==='audit')render();
+  try{
+    const r=await rpc('nt_audit_mark',{p_token:active,p_through:through});
+    if(active!==cloudSession?.token||!isAdmin())return;
+    if(!r.ok)throw new CloudError(r.code);
+    acceptAuditMeta(r.audit);notify('Đã đánh dấu thông báo là đã đọc.');
+    if(auditOnlyUnread&&tab==='audit')await loadAudit();
+  }catch(e){if(active!==cloudSession?.token)return;if(e.code==='auth')rejectAuth();else notify(e.message||'Không thể cập nhật thông báo.');}
+  finally{if(active===cloudSession?.token){auditMarking=false;if(tab==='audit')render();updateAuditBadge();}}
+}
+function auditRow(r){
+  const detail=r.detail||{},kind=r.kind,act=r.action;
+  const names={availability:'lịch rảnh/bận',member:'thành viên',event:'lịch hẹn',note:'ghi chú',account:'tài khoản',session:'phiên'};
+  const verbs={add:'Thêm',edit:'Sửa',delete:'Xóa',password:'Đổi mật khẩu',login:'Đăng nhập',logout:'Đăng xuất'};
+  let title=(verbs[act]||'Cập nhật')+(kind==='session'?'':' '+(names[kind]||'dữ liệu'));
+  if(kind!=='session'&&r.target_label)title+=' · '+r.target_label;
+  if(kind==='session'&&act==='edit')title=detail.device_registered?'Nhận diện thiết bị cho phiên cũ':'Cập nhật nhận diện thiết bị';
+  if(kind==='event'&&typeof detail.confirmed==='boolean')title=(detail.confirmed?'Chốt lịch · ':'Bỏ chốt lịch · ')+String(r.target_label||'');
+  if(normalizedRules(detail.permissions))title='Thay đổi quyền · '+(detail.permission_scope==='all'?'Tất cả thành viên':String(r.target_label||''));
+  if(detail.workspace_name===true)title='Đổi tên nhóm · '+String(r.target_label||'');
+  if(detail.notice_sent===true)title='Gửi thông báo · '+String(r.target_label||'');
+  const device=r.device||{},hasDevice=/^[a-f0-9]{32}$/.test(String(device.id));
+  const deviceHTML=hasDevice?'<div class="audit-device"><button type="button" class="device-label" data-action="audit-device" data-id="'+esc(device.id)+'" data-name="'+esc(device.name||'Thiết bị')+'" aria-label="Lọc lịch sử thiết bị '+esc(device.name||'')+'">'+icon('monitor',true)+' '+esc(device.name||'Thiết bị')+'</button><span class="audit-device-meta">'+esc(device.platform||'Không rõ trình duyệt')+' · #'+esc(deviceSuffix(device.id))+'</span></div>':'<div class="audit-device">'+icon('monitor',true)+' <span>Thiết bị chưa xác định (bản cũ)</span></div>';
+  const fieldLabels=Array.isArray(detail.fields)?detail.fields.map(k=>AUDIT_FIELDS[k]).filter(Boolean):[];
+  const slots=Array.isArray(detail.slots)?detail.slots.filter(s=>Number.isInteger(s.i)&&s.i>=0&&s.i<21&&Number.isInteger(s.from)&&s.from>=0&&s.from<3&&Number.isInteger(s.to)&&s.to>=0&&s.to<3):[];
+  const role=detail.role==='admin'?'Quản trị viên':detail.role==='member'?'Thành viên':'';
+  const d=new Date(r.created_at),time=Number.isFinite(d.getTime())?d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' · '+d.toLocaleDateString('vi-VN'):'Không rõ thời gian';
+  const unread=Number(r.id)>(auditMeta?.read_through||0),i=({add:'plus',edit:'edit',delete:'trash',password:'key',login:'shield',logout:'logout'})[act]||'history';
+  return '<article class="audit-row'+(unread?' unread':'')+'"><span class="audit-icon '+(Object.keys(verbs).includes(act)?act:'')+'">'+icon(i)+'</span><div><h3>'+esc(title)+'</h3><div class="audit-who">'+esc(r.actor_name)+' · '+(r.actor_role==='admin'?'Quản trị viên':'Thành viên')+'</div>'+deviceHTML+(fieldLabels.length?'<p class="audit-detail">Thay đổi: '+esc(fieldLabels.join(', '))+'</p>':'')+(role?'<p class="audit-detail">Quyền: '+esc(role)+'</p>':'')+(normalizedRules(detail.permissions)?'<p class="audit-detail">'+esc(PERM_KEYS.map(k=>PERM_LABELS[k]+': '+(detail.permissions[k]?'Cho sửa':'Chỉ xem')).join(' · '))+'</p>':'')+(slots.length?'<div class="audit-slot-detail">'+slots.map(s=>'<span class="audit-chip">'+esc(DAYS[Math.floor(s.i/3)]+' '+SLOTS[s.i%3]+': '+STATES[s.from]+' → '+STATES[s.to])+'</span>').join('')+'</div>':'')+'</div><div class="audit-time"><time datetime="'+esc(r.created_at)+'">'+esc(time)+'</time>'+(unread?'<div><span class="dot"></span> Mới</div>':'')+'</div></article>';
+}
+function renderAudit(){
+  const n=auditMeta?.unread||0,newer=auditMeta&&auditMeta.latest>auditLoadedLatest;
+  const visibleItems=auditOnlyUnread?auditItems.filter(r=>Number(r.id)>(auditMeta?.read_through||0)):auditItems;
+  const info=auditError?'<p class="info-box" role="alert">'+esc(auditError)+'</p>':auditLoading&&!visibleItems.length?'<div class="empty" role="status">'+icon('clock')+'<p>Đang tải lịch sử…</p></div>':!visibleItems.length?empty('history',auditOnlyUnread?'Đã đọc hết thông báo':'Chưa có hoạt động',auditOnlyUnread?'Không có thông báo mới phù hợp bộ lọc.':'Hoạt động đã lưu sau khi nâng cấp sẽ xuất hiện tại đây.'):'';
+  return '<div class="page-head"><div><h1>Lịch sử &amp; thông báo</h1><p class="sub">'+(auditMeta?'<span class="audit-count-inline">'+n+'</span> thông báo chưa đọc':'Chỉ dành cho quản trị viên')+'</p></div><button type="button" class="btn outline" data-tab="admin">'+icon('left',true)+' Quản trị</button></div><section class="card"><div class="audit-toolbar"><div><h2>Hoạt động của nhóm</h2><p class="sub">Nhật ký được lưu trên máy chủ.</p></div><div class="actions">'+btn('Làm mới','history','audit-refresh','outline',auditLoading?'disabled':'')+btn('Đọc tất cả','check','audit-mark','primary',!n||auditLoading||auditMarking?'disabled':'')+'</div></div><div class="audit-controls"><div class="seg"><button type="button" data-action="audit-all" class="'+(!auditOnlyUnread?'active':'')+'" aria-pressed="'+!auditOnlyUnread+'">Tất cả</button><button type="button" data-action="audit-unread" class="'+(auditOnlyUnread?'active':'')+'" aria-pressed="'+auditOnlyUnread+'">Chưa đọc</button></div><select class="audit-select" id="auditKind" aria-label="Lọc loại hoạt động">'+Object.entries(AUDIT_KINDS).map(([v,label])=>'<option value="'+v+'" '+(auditKind===v?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></div>'+(auditDeviceID?'<div class="audit-device-filter"><span>Thiết bị: <strong>'+esc(auditDeviceName)+'</strong> · #'+esc(deviceSuffix(auditDeviceID))+'</span>'+btn('Bỏ lọc','x','audit-device-clear','outline mini')+'</div>':'')+(!auditLoading&&!auditError&&newer?'<p class="audit-status">Có hoạt động mới. Bấm Làm mới để xem.</p>':'')+info+'<div class="audit-list">'+visibleItems.map(auditRow).join('')+'</div>'+(auditHasMore?'<div style="margin-top:14px">'+btn(auditLoading?'Đang tải…':'Xem thêm','clock','audit-more','block outline',auditLoading?'disabled':'')+'</div>':'')+'<p class="audit-status" style="margin-top:18px;margin-bottom:0">Chạm tên thiết bị để lọc toàn bộ hoạt động của thiết bị đó. Model và nền tảng do trình duyệt cung cấp, mã nhận diện theo trình duyệt/ứng dụng web, không phải số serial hay tên phần cứng đã xác minh. Nhật ký cũ vẫn giữ tên được ghi tại thời điểm hoạt động. Nhật ký không lưu mật khẩu, mã phiên, số điện thoại, ngày sinh hay nội dung ghi chú.</p></section>';
+}
+function auditFilter(unread,kind=auditKind){if(!isAdmin())return;auditOnlyUnread=unread;auditKind=kind;loadAudit();}
+
+const modal=$('#modal');
+let modalHandler=null, modalCloseCallback=null, installPrompt=null;
+function closeModal(){if(modal.open)modal.close();modalHandler=null;modalCloseCallback=null;}
+function openForm(title,body,handler,submit='Lưu'){
+  modalHandler=handler;modalCloseCallback=null;
+  modal.innerHTML='<form id="modalForm"><div class="modal-head"><h2 id="modalTitle">'+esc(title)+'</h2>'+iconBtn('Đóng','x','close-modal')+'</div><div class="modal-body">'+body+'<p class="error" id="modalError" role="alert"></p></div><div class="modal-footer"><button type="button" class="btn" data-action="close-modal">Hủy</button><button type="submit" class="btn primary">'+esc(submit)+'</button></div></form>';
+  if(!modal.open)modal.showModal();
+}
+function openInfo(title,body){
+  modalHandler=null;modal.innerHTML='<div class="modal-head"><h2 id="modalTitle">'+esc(title)+'</h2>'+iconBtn('Đóng','x','close-modal')+'</div><div class="modal-body">'+body+'</div><div class="modal-footer"><button type="button" class="btn primary" data-action="close-modal">Xong</button></div>';
+  if(!modal.open)modal.showModal();
+}
+modal.addEventListener('submit',async e=>{
+  if(e.target.id!=='modalForm')return;e.preventDefault();if(!modalHandler)return;
+  const button=$('button[type=submit]',e.target),error=$('#modalError');button.disabled=true;error.textContent='';
+  try{const result=await modalHandler(Object.fromEntries(new FormData(e.target)));if(result!==false)closeModal();else error.textContent='Không lưu được dữ liệu. Kiểm tra bộ nhớ trình duyệt.';}
+  catch(err){error.textContent=err.message||'Có lỗi xảy ra.';}
+  finally{button.disabled=false;}
+});
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();}});
+modal.addEventListener('close',()=>{modalHandler=null;modalCloseCallback=null;});
+function field(label,name,value='',opts=''){return '<label class="field">'+esc(label)+'<input name="'+name+'" value="'+esc(value)+'" '+opts+'></label>';}
+function textarea(label,name,value='',max=1000,required=false){return '<label class="field">'+esc(label)+'<textarea name="'+name+'" maxlength="'+max+'" '+(required?'required':'')+'>'+esc(value)+'</textarea></label>';}
+function confirmed(title,copy,fn){openForm(title,'<div class="info-box warn">'+esc(copy)+'</div>',()=>fn(),'Xóa');}
+function eventForm(id=null,date=null){
+  if(!canEdit('events')){notify(messages.permission);return;}
+  const old=db.events.find(x=>x.id===id);if(old&&!eventCanEdit(old)){notify(messages.finalized);return;}const e=old||{title:'',place:'',date:date||dateKey(),time:'19:00',note:''};
+  openForm(old?'Sửa lịch hẹn':'Tạo lịch hẹn',(old&&isConfirmed(old.id)?'<p class="info-box warn">Sửa lịch đã chốt sẽ làm lịch trở về Chờ chốt. Thông báo cũ không còn hiệu lực.</p>':'')+field('Tên kèo','title',e.title,'required maxlength="100"')+field('Địa điểm','place',e.place,'required maxlength="160"')+'<div class="form-grid">'+field('Ngày','date',e.date,'type="date" required min="1000-01-01" max="9999-12-31"')+field('Giờ','time',e.time,'type="time" required')+'</div>'+textarea('Ghi chú (không bắt buộc)','note',e.note),v=>{
+    if(old&&!eventCanEdit(old))throw Error(messages.finalized);const title=trim(v.title,100),place=trim(v.place,160);if(!title||!place)throw Error('Vui lòng nhập tên kèo và địa điểm.');if(!validDate(v.date)||!timeOK(v.time))throw Error('Ngày hoặc giờ không hợp lệ.');
+    const updated={id:old?.id||uuid(),title,place,date:v.date,time:v.time,note:trim(v.note,1000)};
+    const ok=change(()=>{if(old)db.events=db.events.map(x=>x.id===old.id?updated:x);else db.events.push(updated);if(tab==='calendar'){calendarYear=Number(v.date.slice(0,4));calendarDate=v.date;}else if(tab==='events')eventFilter='all';});
+    if(ok)notify(old?'Đã cập nhật lịch hẹn.':'Đã thêm lịch hẹn.');return ok;
+  });
+}
+function noteForm(id=null){
+  if(!canEdit('notes')){notify(messages.permission);return;}
+  const old=db.notes.find(x=>x.id===id),n=old||{title:'',body:''};
+  openForm(old?'Sửa ghi chú':'Thêm ghi chú',field('Tiêu đề','title',n.title,'required maxlength="100"')+textarea('Nội dung','body',n.body,3000,true),v=>{
+    const title=trim(v.title,100),body=trim(v.body,3000);if(!title||!body)throw Error('Hãy nhập tiêu đề và nội dung.');
+    const entry={id:old?.id||uuid(),title,body,updated:new Date().toISOString(),author:user().username};
+    const ok=change(()=>{if(old)db.notes=db.notes.map(x=>x.id===old.id?entry:x);else db.notes.push(entry);});if(ok)notify('Đã lưu ghi chú.');return ok;
+  });
+}
+function memberForm(id=null,contactOnly=false){
+  if(contactOnly&&!canEdit('contacts')){notify(messages.permission);return;}
+  const old=db.members.find(x=>x.id===id);if(!old&&!isAdmin())return;
+  if(!contactOnly&&!isAdmin())return;
+  const m=old||{name:'',phone:'',birthday:'',slots:Array(21).fill(0)};
+  openForm(old?(contactOnly?'Sửa liên lạc · '+old.name:'Sửa thành viên'):'Thêm thành viên',
+    (contactOnly?'<div class="info-box">'+esc(m.name)+'</div>':field('Họ và tên','name',m.name,'required maxlength="80"'))+
+    field('Số điện thoại','phone',m.phone,'type="tel" maxlength="40" autocomplete="tel"')+
+    field('Ngày sinh','birthday',m.birthday,'type="date" min="1000-01-01" max="'+dateKey()+'"')+
+    '<p class="sub">Ngày sinh được đánh dấu lặp lại hằng năm. Có thể để trống nếu chưa biết.</p>',v=>{
+      if(!user()||(!contactOnly&&!isAdmin()))throw Error('Bạn không có quyền thực hiện.');
+      const name=contactOnly?m.name:trim(v.name,80),phone=trim(v.phone,40),birthday=v.birthday||'';
+      if(!name)throw Error('Vui lòng nhập tên thành viên.');if(phone&&(!/^[+\d().\s-]+$/.test(phone)||phone.replace(/\D/g,'').length<3))throw Error('Số điện thoại không hợp lệ.');
+      if(birthday&&(!validDate(birthday)||birthday>dateKey()))throw Error('Ngày sinh không hợp lệ.');
+      const entry={id:old?.id||uuid(),name,phone,birthday,slots:[...(db.members.find(x=>x.id===old?.id)?.slots||Array(21).fill(0))]};
+      const ok=change(()=>{if(old)db.members=db.members.map(x=>x.id===old.id?entry:x);else db.members.push(entry);});if(ok)notify(old?'Đã cập nhật thông tin.':'Đã thêm thành viên.');return ok;
+    });
+}
+function accountForm(){
+  if(!isAdmin())return;
+  openForm('Thêm tài khoản',field('Tên đăng nhập','username','','required maxlength="40" autocomplete="off" autocapitalize="none" ')+
+    field('Mật khẩu','password','','required type="password" minlength="10" maxlength="72" autocomplete="new-password"')+
+    '<p class="sub">Chỉ cấp tài khoản Thành viên. Admin dùng Gmail riêng. Mật khẩu ít nhất 10 ký tự; chia sẻ cùng mã nhóm.</p>',async v=>{
+      if(!isAdmin())throw Error('Bạn không có quyền.');const username=trim(v.username,40);
+      if(!/^[a-zA-Z0-9_.-]+$/.test(username))throw Error('Tên đăng nhập chỉ gồm chữ, số, dấu chấm, gạch dưới hoặc gạch ngang.');
+      if(db.accounts.some(a=>a.username.toLowerCase()===username.toLowerCase()))throw Error('Tên đăng nhập đã tồn tại.');
+      if(v.password.length<10||new TextEncoder().encode(v.password).length>72)throw Error(messages.password);
+      const ok=await accountAction({p_action:'create',p_username:username,p_password:v.password,p_role:'member'});if(ok)notify('Đã tạo tài khoản trên mọi thiết bị.');return ok;
+    });
+}
+function passwordForm(id){
+  if(!isAdmin())return;const a=db.accounts.find(x=>x.id===id);if(!a||a.role!=='member')return;
+  openForm('Đổi mật khẩu', '<p class="sub">Tài khoản: <strong>'+esc(a.username)+'</strong></p>'+field('Mật khẩu mới','password','','required type="password" minlength="10" maxlength="72" autocomplete="new-password"')+field('Nhập lại mật khẩu mới','repeat','','required type="password" minlength="10" maxlength="72" autocomplete="new-password"'),async v=>{
+    if(!isAdmin())throw Error('Bạn không có quyền.');if(v.password.length<10||new TextEncoder().encode(v.password).length>72)throw Error(messages.password);if(v.password!==v.repeat)throw Error('Hai mật khẩu không khớp.');const ok=await accountAction({p_action:'password',p_id:id,p_password:v.password});if(ok)notify('Đã đổi mật khẩu và thu hồi các phiên đăng nhập cũ.');return ok;
+  });
+}
+function privacyInfo(){
+  openInfo('Quyền riêng tư','<div class="info-box"><strong>Dữ liệu riêng theo nhóm</strong><p class="sub">Mỗi nhóm tách biệt với các nhóm khác. Admin và thành viên được cấp quyền có thể xem thông tin chung của nhóm. Gmail của Admin không hiển thị cho Thành viên.</p></div><div><h3>Thông tin lưu trữ</h3><p class="sub">Ứng dụng lưu lịch, cuộc hẹn, danh bạ, ghi chú và thông báo bạn nhập; mã thiết bị ngẫu nhiên, trình duyệt và hoạt động để quản trị nhóm. Không lưu mật khẩu dạng rõ. Nhà cung cấp hạ tầng có thể lưu nhật ký kỹ thuật.</p></div><div><h3>Kiểm soát</h3><p class="sub">Admin quản lý tài khoản, cấp quyền, xuất bản sao JSON và xóa hồ sơ trong nhóm. Hãy chỉ thêm số điện thoại hoặc ngày sinh khi được người đó đồng ý. Dữ liệu không được mã hóa đầu cuối; người có quyền quản trị cơ sở dữ liệu vẫn có khả năng truy cập.</p></div>');
+}
+function localLogout(){
+  if(!user())return;
+  openForm('Thoát khỏi thiết bị này','<p class="info-box warn">Xóa phiên và dữ liệu tạm trên thiết bị này ngay. Nếu đang ngoại tuyến, phiên trên máy chủ chưa bị thu hồi và sẽ hết hạn; mọi thay đổi chưa đồng bộ sẽ mất.</p>',()=>{clearSession();tab='schedule';render();notify('Đã xóa dữ liệu tạm trên thiết bị.');return true;},'Thoát thiết bị');
+}
+function settings(){
+  openInfo('Cài đặt','<div><h3>Giao diện</h3><div style="margin-top:9px">'+themeControl()+'</div></div><div><h3>Tài khoản</h3><p class="sub">'+esc(user().username)+' · '+(isAdmin()?'Quản trị viên':'Thành viên')+'</p><p class="sub">'+esc(cloudSession?.workspace?.name||'Nhóm của bạn')+(isAdmin()&&cloudSession?.workspace?.email?' · '+esc(cloudSession.workspace.email):'')+'</p></div><div><h3>Thiết bị này</h3><p class="sub">'+esc(deviceDescription())+'</p></div>'+ (isAdmin()?'<div class="stack"><h3>Sao lưu và khôi phục</h3>'+btn('Xuất JSON','download','export','block')+btn('Nhập JSON','upload','import','block outline')+'</div>':'')+'<div class="install-row"><h3>Cài ứng dụng</h3>'+(installPrompt?btn('Cài NoTTeam','download','install','block primary'):'<div class="info-box">Trên iPhone: mở bằng Safari → Chia sẻ → Thêm vào MH chính. Trên máy tính/Android: dùng biểu tượng cài đặt ứng dụng trong trình duyệt nếu có.</div>')+'</div><div class="info-box">Dữ liệu đồng bộ khi có mạng. Thay đổi offline chỉ được giữ trong phiên tab hiện tại; hãy kết nối lại trước khi đóng tab. Để bảo vệ riêng tư, dữ liệu nhóm không được lưu lâu dài trong bộ nhớ trình duyệt. Tạo tài khoản và đăng nhập cần có mạng.</div>'+btn('Quyền riêng tư','shield','privacy','outline block')+btn('Đăng xuất','logout','logout','danger block')+btn('Thoát thiết bị & xóa dữ liệu tạm','logout','local-logout','outline block')+'<p class="footer" style="margin:0">NoTTeam v1.0<span class="copyright">© 2026 Nguyen Duy Thien</span></p>');
+}
+function exportDB(){
+  if(!isAdmin())return;
+  const blob=new Blob([JSON.stringify(dataOnly(db),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NoTTeam-sao-luu-'+dateKey()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Đã xuất bản sao JSON.');
+}
+$('#importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file||!isAdmin())return;
+  try{if(file.size>10*1024*1024)throw Error('Tệp vượt quá 10 MB.');const candidate=validate(JSON.parse(await file.text()));if(!isAdmin())return;
+    openForm('Khôi phục bản sao','<div class="info-box warn">Khôi phục lịch, thành viên, danh bạ và ghi chú cho cả nhóm. Tài khoản máy chủ không bị thay đổi. Tệp v1 được hỗ trợ. Nên xuất sao lưu trước.</div><p>'+candidate.members.length+' thành viên · '+candidate.events.length+' lịch hẹn · '+candidate.notes.length+' ghi chú.</p>',()=>{
+      if(!isAdmin())throw Error('Bạn không có quyền.');
+      const ok=change(()=>{db={...candidate,accounts:db.accounts};});if(ok)notify('Đã khôi phục dữ liệu. Đang chờ đồng bộ với nhóm.');return ok;
+    },'Khôi phục');
+  }catch(err){notify('Không nhập được: '+err.message);}
+});
+function action(name,el){
+  if(name==='close-modal'){closeModal();return;}
+  if(!user())return;
+  const id=el.dataset.id;
+  switch(name){
+    case 'settings':settings();break;
+    case 'privacy':privacyInfo();break;
+    case 'local-logout':localLogout();break;
+    case 'rename-group':renameGroup();break;
+    case 'copy-group':copyGroup();break;
+    case 'permissions':if(isAdmin())go('permissions');break;
+    case 'permission-back':if(isAdmin())go('admin');break;
+    case 'permission-refresh':if(isAdmin())loadPermissions();break;
+    case 'permission-all':permissionForm('all');break;
+    case 'permission-account':permissionForm('account',id);break;
+    case 'permission-inherit':permissionForm('inherit',id);break;
+    case 'devices':if(isAdmin())go('devices');break;
+    case 'presence-refresh':if(isAdmin())loadDevices();break;
+    case 'presence-filter':if(isAdmin()&&['all','online','idle','signed_out'].includes(id)){deviceFilter=id;render();}break;
+    case 'presence-audit':if(isAdmin()&&/^[a-f0-9]{32}$/.test(id||'')){const r=deviceRows.find(x=>x.device_id===id);auditDeviceID=id;auditDeviceName=r?.device?.name||'Thiết bị';go('audit');}break;
+    case 'notices':go('notices');break;
+    case 'notice-refresh':loadNotices();break;
+    case 'notice-more':if(!noticeLoading&&noticeMore)loadNotices(true);break;
+    case 'notice-mark':markNotices();break;
+    case 'notice-compose':composeNotice();break;
+    case 'notice-event':{const event=db.events.find(x=>x.id===id);if(event&&isConfirmed(id)){calendarYear=Number(event.date.slice(0,4));calendarDate=event.date;go('calendar');}break;}
+    case 'confirm-list':if(isAdmin()){eventFilter='pending';go('events');}break;
+    case 'confirm-event':confirmEvent(id,true);break;
+    case 'unconfirm-event':confirmEvent(id,false);break;
+    case 'audit-device':if(isAdmin()&&/^[a-f0-9]{32}$/.test(id||'')){auditDeviceID=id;auditDeviceName=el.dataset.name||'Thiết bị';loadAudit();}break;
+    case 'audit-device-clear':if(isAdmin()){auditDeviceID=null;auditDeviceName='';loadAudit();}break;
+    case 'audit':if(isAdmin())go('audit');break;
+    case 'audit-refresh':if(isAdmin())loadAudit();break;
+    case 'audit-more':if(isAdmin()&&!auditLoading&&auditHasMore)loadAudit(true);break;
+    case 'audit-mark':if(isAdmin())markAudit();break;
+    case 'audit-all':auditFilter(false);break;
+    case 'audit-unread':auditFilter(true);break;
+    case 'logout':logoutCloud();break;
+    case 'manual-sync':conflictCount=0;closeModal();saveCache();scheduleSync(0);break;
+    case 'toggle-slot':{const m=db.members.find(x=>x.id===id),i=Number(el.dataset.slot);if(m&&Number.isInteger(i)&&i>=0&&i<21){const ok=change(()=>m.slots[i]=(m.slots[i]+1)%3);if(ok){const next=$$('.toggle').find(b=>b.dataset.id===id&&Number(b.dataset.slot)===i);next?.focus({preventScroll:true});}}break;}
+    case 'add-event':eventForm();break;
+    case 'add-calendar-event':eventForm(null,calendarDate);break;
+    case 'edit-event':if(db.events.some(e=>e.id===id))eventForm(id);break;
+    case 'delete-event':{const ev=db.events.find(x=>x.id===id);if(ev&&!eventCanEdit(ev)){notify(messages.finalized);break;}if(ev)confirmed('Xóa lịch hẹn?','Lịch hẹn “'+ev.title+'” sẽ bị xóa.'+(isConfirmed(id)?' Thông báo cũ sẽ không còn hiệu lực.':''),()=>{if(!eventCanEdit(ev))throw Error(messages.finalized);const ok=change(()=>db.events=db.events.filter(x=>x.id!==id));if(ok)notify('Đã xóa lịch hẹn.');return ok;});break;}
+    case 'add-note':noteForm();break;
+    case 'edit-note':if(db.notes.some(n=>n.id===id))noteForm(id);break;
+    case 'delete-note':{const n=db.notes.find(x=>x.id===id);if(n)confirmed('Xóa ghi chú?','Ghi chú “'+n.title+'” sẽ bị xóa.',()=>{const ok=change(()=>db.notes=db.notes.filter(x=>x.id!==id));if(ok)notify('Đã xóa ghi chú.');return ok;});break;}
+    case 'year-prev':case 'year-next':case 'year-now':{if(name==='year-now'){calendarYear=new Date().getFullYear();calendarDate=dateKey();}else{calendarYear=Math.min(9999,Math.max(1000,calendarYear+(name==='year-prev'?-1:1)));calendarDate=calendarYear+'-01-01';}render();break;}
+    case 'edit-contact':if(db.members.some(m=>m.id===id))memberForm(id,true);break;
+    case 'add-member':if(isAdmin())memberForm();break;
+    case 'edit-member':if(isAdmin())memberForm(id);break;
+    case 'delete-member':{if(!isAdmin())break;const m=db.members.find(x=>x.id===id);if(m)confirmed('Xóa thành viên?','Xóa '+m.name+' cùng lịch rảnh/bận và thông tin liên lạc của người này.',()=>{if(!isAdmin())throw Error('Bạn không có quyền.');const ok=change(()=>db.members=db.members.filter(x=>x.id!==id));if(ok)notify('Đã xóa thành viên.');return ok;});break;}
+    case 'add-account':accountForm();break;
+    case 'password-account':passwordForm(id);break;
+    case 'delete-account':{if(!isAdmin())break;const a=db.accounts.find(x=>x.id===id);if(!a||a.id===sessionID)break;if(a.role==='admin'&&db.accounts.filter(x=>x.role==='admin').length===1){notify('Phải giữ ít nhất một quản trị viên.');break;}confirmed('Xóa tài khoản?','Tài khoản '+a.username+' sẽ bị vô hiệu trên tất cả thiết bị.',async()=>{if(!isAdmin()||id===sessionID)throw Error('Bạn không có quyền.');const ok=await accountAction({p_action:'delete',p_id:id});if(ok)notify('Đã xóa tài khoản.');return ok;});break;}
+    case 'export':exportDB();break;
+    case 'import':if(isAdmin())$('#importFile').click();break;
+    case 'install':if(installPrompt){installPrompt.prompt();installPrompt.userChoice.finally(()=>{installPrompt=null;settings();});}break;
+  }
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button');if(!el||el.disabled)return;
+  if(el.dataset.themeChoice){const t=el.dataset.themeChoice;try{localStorage.setItem(THEME,t);}catch{notify('Không thể lưu chủ đề.');}applyTheme(t);$('#loginTheme').innerHTML=themeControl();if(modal.open&&user())settings();return;}
+  if(el.dataset.action){action(el.dataset.action,el);return;}
+  if(!user())return;
+  if(el.dataset.tab){go(el.dataset.tab);return;}
+  if(el.dataset.day!==undefined){selectedDay=Number(el.dataset.day);render();return;}
+  if(el.dataset.filter){eventFilter=el.dataset.filter;render();return;}
+  if(el.dataset.date){calendarDate=el.dataset.date;$$('.daycell').forEach(b=>{const on=b.dataset.date===calendarDate;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on));});$('#calendarDetail').innerHTML=dayDetails(calendarDate);$('#calendarDetail').scrollIntoView({behavior:'smooth',block:'center'});return;}
+});
+document.addEventListener('input',e=>{if(e.target.id==='contactSearch'){contactQuery=e.target.value;$('#contactCards').innerHTML=renderContactCards();}});
+document.addEventListener('change',e=>{if(e.target.id==='auditKind'&&Object.prototype.hasOwnProperty.call(AUDIT_KINDS,e.target.value))auditFilter(auditOnlyUnread,e.target.value);});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
+window.addEventListener('appinstalled',()=>{installPrompt=null;notify('Đã cài đặt NoTTeam.');});
+window.addEventListener('storage',e=>{if(e.key===THEME){applyTheme(theme());$('#loginTheme').innerHTML=themeControl();}});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA offline chưa khả dụng:',err));});}
+if(!configured){$('#loginHelp').textContent='Chưa kết nối máy chủ. Quản trị viên cần cấu hình cơ sở dữ liệu trước.';}
+const callbackQuery=new URL(location.href).searchParams, callbackHash=new URLSearchParams(location.hash.slice(1));
+recoverSession();
+if(callbackQuery.has('code')||callbackQuery.has('error')||callbackHash.has('access_token')||callbackHash.has('error')){clearSession();render();finishGoogle();}
+else{render();if(cloudSession)scheduleSync();}
+setInterval(()=>{if(cloudSession&&!document.hidden){sync();if(tab==='devices'&&isAdmin())loadDevices(true);}},5000);
+window.addEventListener('online',()=>{offline=false;scheduleSync();});
+window.addEventListener('offline',()=>{offline=true;updateSync();});
+window.addEventListener('focus',()=>{if(cloudSession)scheduleSync();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudSession)scheduleSync();});
+</script>
+</body>
+</html>
