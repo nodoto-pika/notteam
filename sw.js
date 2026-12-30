@@ -1,7 +1,7 @@
 /* NoTTeam v2.0 — Static PWA, network-first navigation, offline fallback. */
-const CACHE = 'notteam-v2-shell-20261230';
+const CACHE = 'notteam-v2-shell-20261230-support1';
 const ROOT = new URL('./', self.location.href).href;
-const ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './privacy.html', './terms.html'].map(p => new URL(p, ROOT).href);
+const ASSETS = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './privacy.html', './terms.html', './support.html'].map(p => new URL(p, ROOT).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
