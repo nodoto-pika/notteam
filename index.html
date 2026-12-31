@@ -781,6 +781,7 @@ async function sync(){
     return true;
   }catch(err){
     if(cloudSession?.token!==active)return false;
+    if(err.code!=='auth')window.NoTOpsReport?.('sync_error');
     if(err.code==='auth'){const hadPending=pending.length;rejectAuth();if(hadPending)$('#loginError').textContent=messages.auth+' '+hadPending+' thay đổi chưa được gửi do phiên không còn hiệu lực.';return false;}
     offline=err.code==='network';syncError=offline?'Ngoại tuyến':(err.message||'Lỗi đồng bộ');return false;
   }finally{
@@ -1410,5 +1411,6 @@ window.addEventListener('offline',()=>{offline=true;updateSync();});
 window.addEventListener('focus',()=>{if(cloudSession)scheduleSync();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudSession)scheduleSync();});
 </script>
+<script src="./ops-client.js" data-app="team"></script>
 </body>
 </html>
